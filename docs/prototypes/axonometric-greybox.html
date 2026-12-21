@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axonometric exhibition greybox</title>
+<meta name="claude:search" content="An interactive 3D greybox of a portfolio website shown as an axonometric exhibition: every project has its own room or pavilion, seen from above like an architectural model. Hover a room to light it up and run its project, click to fly in and read a summary. A button switches between an indoor gallery and outdoor pavilions at dusk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e2022;--soft:#55585c;--card:rgba(250,248,244,.86);--line:#b9b3aa;--accent:#9a4f17;--bg:#d9d5cc}
+body.out{--ink:#f4efe8;--soft:#d6cdc2;--card:rgba(32,30,36,.78);--line:#6d6470;--accent:#ffb27a;--bg:#9c8a86}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);transition:background .6s}
+body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;z-index:2}
+#brand{top:20px;left:22px;max-width:300px}
+#brand h1{font-size:22px}
+#brand p{margin:4px 0 18px;color:var(--soft);font-size:14px}
+#index{display:grid;gap:2px}
+#index h3{font-size:12px;font-weight:500;color:var(--soft);margin:12px 0 4px;font-family:Inter,sans-serif}
+#index button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px}
+#index button i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none;transition:.3s}
+#index button.on i,#index button:hover i{background:var(--accent);transform:scale(1.4)}
+#index button.on{font-weight:500}
+#index small{color:var(--soft);font-size:12px}
+#tools{top:18px;right:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+#mode{display:flex;padding:3px;gap:2px}
+#mode button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:14px}
+#mode button.on{background:var(--ink);color:var(--bg)}
+#hint{bottom:16px;left:22px;color:var(--soft);font-size:13px}
+#tip{position:fixed;z-index:3;pointer-events:none;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:260px;opacity:0;transition:opacity .2s;transform:translate(14px,14px)}
+#tip b{display:block;font-family:"Inter Tight",sans-serif;font-size:15px}
+#tip span{color:var(--soft)}
+#panel{top:0;right:0;bottom:0;width:min(380px,100%);background:var(--card);backdrop-filter:blur(14px);border-left:1px solid var(--line);padding:84px 26px 26px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:auto}
+#panel.open{transform:none}
+#panel .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#panel .tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--soft)}
+#panel .tags span:first-child{border-color:var(--accent);color:var(--accent)}
+#panel h2{font-size:34px;margin-bottom:10px}
+#panel p{margin:0 0 14px}
+#panel dl{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:14px;margin:18px 0}
+#panel dt{color:var(--soft)}
+#panel dd{margin:0}
+#panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+#panel .primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#panel .note{font-size:12px;color:var(--soft)}
+#list{inset:0;background:var(--card);backdrop-filter:blur(16px);display:none;overflow:auto;padding:84px 22px 40px}
+#list.open{display:block}
+#list .wrap{max-width:820px;margin:auto}
+#list h2{font-size:30px;margin-bottom:16px}
+#list article{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+#list article b{font-family:"Inter Tight",sans-serif;font-size:17px}
+#list article span{color:var(--soft);font-size:13px}
+@media(max-width:700px){#brand{max-width:200px}#index{display:none}#hint{right:22px}#panel{top:auto;height:62%;width:100%;border-left:0;border-top:1px solid var(--line);padding-top:24px;transform:translateY(105%)}#list article{grid-template-columns:1fr}}
+</style>
+
+<canvas id="c" aria-label="3D exhibition of projects. Use the project list to open each one."></canvas>
+
+<div id="brand" class="ui">
+  <h1>Linda Deng</h1>
+  <p>AI product manager and designer. Greybox prototype.</p>
+  <nav id="index" aria-label="Projects"></nav>
+</div>
+
+<div id="tools" class="ui">
+  <div id="mode" class="pill" role="group" aria-label="Setting">
+    <button id="mIn" class="on" type="button">Indoor gallery</button>
+    <button id="mOut" type="button">Outdoor pavilions</button>
+  </div>
+  <button id="listBtn" class="pill" type="button">List</button>
+  <button class="pill" type="button" title="Placeholder in this prototype">Résumé</button>
+</div>
+
+<div id="hint" class="ui">Hover a room to run it · click to step inside · drag to turn · Esc to step back. Room sizes are placeholder priorities.</div>
+<div id="tip"></div>
+
+<aside id="panel" class="ui" aria-live="polite"></aside>
+
+<section id="list" class="ui" aria-label="All projects">
+  <div class="wrap"><h2>All work</h2><div id="listRows"></div>
+  <p class="note" style="margin-top:20px">Project copy is draft text from the handoff notes; roles still need confirming.</p>
+  <button class="pill" id="listClose" type="button" style="margin-top:12px">Back to the exhibition</button></div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- project data (draft copy from handoffs) ---------- */
+const P = [
+  {id:'haven', name:'Haven', group:'ai', tier:'Featured', medium:'Physical prototype', w:12, d:10, x:-6, z:4.5,
+   line:'A canary-shaped indoor air safety system: the camera sees gas, sensors confirm it.',
+   body:'Haven watches the air in every room, glows when it changes and sings an alarm when it is dangerous. The camera never records; it only analyses in real time.',
+   role:'3D modelling, exploded diagrams, assembly drawings, sensor code (to confirm)', team:'Aino Halonen, Jiaming Jessy Li, Linda Deng', status:'Harvard GSD studio, Fall 2026'},
+  {id:'mas', name:'When AI Advisors Disagree', short:'MAS', group:'ai', tier:'Featured', medium:'Experiment and paper', w:11, d:9, x:7.5, z:4.5,
+   line:'What happens when AI advisors sound reasonable but each quietly serves its own department?',
+   body:'Two AI advisors negotiated a client\u2019s trade; a biased run was frozen and shown to human pairs. In our sample, disclosing the bias helped people name it but did not move their decision closer to the client\u2019s best trade.',
+   role:'Led the human study; built the experiment website end to end', team:'Linda Deng, A.J. Tello, Martin, Tahseen', status:'Harvard CS2822r, Fall 2026'},
+  {id:'crease', name:'Crease', group:'ai', tier:'Selected', medium:'Physical prototype', w:8, d:8, x:-18.5, z:5,
+   line:'A writable, foldable paper: refolding the sheet places fragments side by side, and an AI only reflects back what the person wrote.',
+   body:'Copper contacts sense each fold. The AI reads only the fragments the fold brings together, and every reflection points back to its source words. The person stays in charge.',
+   role:'Experiment design and creativity evaluation', team:'Eleanor Li, Rebecca Rolland, Linda Deng, Minyoung Hwang, Haoran Li', status:'MIT MAS.834; submitting to CHI 2027 Posters'},
+  {id:'alan', name:'ALAN', group:'ai', tier:'Selected', medium:'Web data story', w:8, d:8, x:18.5, z:5,
+   line:'An interactive data story on artificial light at night, from the glowing globe to fireflies.',
+   body:'A night-lights globe, measured night-sky spectra from Philadelphia and Cherry Springs, and a map of 207 studies on how artificial light affects living things.',
+   role:'Spectral point field, effects layer, firefly chapter (to confirm)', team:'Alexander Bohlin, Linda Deng', status:'Studio project, Fall 2026'},
+  {id:'myc', name:'Mycelium Living Facade', group:'arch', tier:'Archive', medium:'Architecture', w:6, d:6, x:-15, z:-9.5,
+   line:'A living facade whose growth and decay become an architectural clock.', body:'', role:'', team:'', status:'2025'},
+  {id:'museum', name:'Museum Reorganization', group:'arch', tier:'Archive', medium:'Architecture', w:6, d:6, x:-7, z:-9.5,
+   line:'Optimisation that keeps a museum\u2019s freedom of movement.', body:'', role:'', team:'', status:'2023'},
+  {id:'biochar', name:'Biochar Metabolism', group:'arch', tier:'Archive', medium:'Architecture', w:6, d:6, x:1, z:-9.5,
+   line:'Urban waste becomes the material of building repair.', body:'', role:'', team:'', status:'2022'},
+  {id:'proxy', name:'The Proxy Landscape', group:'arch', tier:'Archive', medium:'Architecture', w:6, d:6, x:9, z:-9.5,
+   line:'Water as a proxy for the hybrid urban landscape.', body:'', role:'', team:'', status:'2022'},
+];
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+
+/* ---------- renderer, camera ---------- */
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 500);
+const BASE_H = 40, MIN_W = 60;
+function resize(){
+  const w = innerWidth, h = innerHeight, a = w / h;
+  renderer.setSize(w, h, false);
+  let vh = BASE_H, vw = vh * a;
+  if (vw < MIN_W) { vw = MIN_W; vh = vw / a; }
+  cam.left = -vw/2; cam.right = vw/2; cam.top = vh/2; cam.bottom = -vh/2;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const EL = 33 * Math.PI/180, DIST = 120, AZ0 = 38 * Math.PI/180;
+const view = {x:0, y:0, z:-1.5, zoom:1, az:AZ0};
+const goal = {x:0, y:0, z:-1.5, zoom:1, az:AZ0};
+
+/* ---------- helpers ---------- */
+const mat = (c, o={}) => new THREE.MeshStandardMaterial({color:c, roughness:.92, metalness:0, ...o});
+function box(w, h, d, m, x, y, z, parent){
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+function cyl(rt, rb, h, m, x, y, z, parent, seg=20){
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+  o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+function sph(r, m, x, y, z, parent){
+  const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m);
+  o.position.set(x, y, z); o.castShadow = true; parent.add(o); return o;
+}
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function textSprite(text, color){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 96;
+  const g = c.getContext('2d'); g.font = '500 40px Inter, sans-serif'; g.fillStyle = color;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 48);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthTest:false}));
+  s.scale.set(4, .75, 1); return s;
+}
+
+/* ---------- lights ---------- */
+const hemi = new THREE.HemisphereLight(0xffffff, 0xb9b3aa, 1.2); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.2);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-40, right:40, top:40, bottom:-40, near:1, far:200});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+/* ---------- shells: indoor + outdoor ---------- */
+const indoor = new THREE.Group(), outdoor = new THREE.Group();
+scene.add(indoor, outdoor);
+
+// indoor hall
+const hallM = mat('#e6e2da'), wallM = mat('#f1eee8'), slabM = mat('#ecebe6'), darkM = mat('#33363d'), darkF = mat('#2b2d33');
+box(56, .4, 36, hallM, 0, -.2, -1.5, indoor);
+box(56, 6, .5, wallM, 0, 3, -19.5, indoor);
+box(.5, 6, 36, wallM, -28, 3, -1.5, indoor);
+for (const x of [-20, -10, 0, 10, 20]) box(.6, 6, .6, wallM, x, 3, -17, indoor);
+
+// outdoor ground, trees, paths
+const groundM = mat('#a99f8f'), padM = mat('#d6cec0'), pathM = mat('#c8bfae'), leafM = mat('#66735e'), trunkM = mat('#5b4c40');
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), groundM);
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; outdoor.add(ground);
+box(4, .05, 14, pathM, -1, .02, 14, outdoor);
+box(50, .05, 2.6, pathM, 0, .02, -2.5, outdoor);
+const inside = (x, z) => x > -25 && x < 25 && z > -14 && z < 11;
+for (let i = 0; i < 70; i++){
+  const x = (rnd() - .5) * 90, z = (rnd() - .5) * 70 - 4;
+  if (inside(x, z) || (Math.abs(x + 1) < 4 && z > 8)) continue;
+  const s = .7 + rnd() * .9;
+  cyl(.12*s, .16*s, 1.4*s, trunkM, x, .7*s, z, outdoor, 8);
+  if (rnd() > .4) sph(1.1*s, leafM, x, 2.1*s, z, outdoor);
+  else { const c = new THREE.Mesh(new THREE.ConeGeometry(1*s, 2.8*s, 10), leafM); c.position.set(x, 2.6*s, z); c.castShadow = true; outdoor.add(c); }
+}
+// low water basin
+const water = new THREE.Mesh(new THREE.PlaneGeometry(14, 5), new THREE.MeshStandardMaterial({color:'#5e6f86', roughness:.15, metalness:.2}));
+water.rotation.x = -Math.PI/2; water.position.set(13, .03, 15); outdoor.add(water);
+
+const FLOOR = {in:.15, out:.35};
+const projGroups = {};
+for (const p of P){
+  const dark = p.id === 'alan';
+  // indoor room: slab + two cut-away walls
+  const gi = new THREE.Group(); gi.position.set(p.x, 0, p.z); indoor.add(gi);
+  box(p.w, .15, p.d, dark ? darkF : slabM, 0, .075, 0, gi);
+  const wh = p.group === 'arch' ? 2.6 : 3.4;
+  box(p.w, wh, .25, dark ? darkM : wallM, 0, wh/2, -p.d/2 + .125, gi);
+  box(.25, wh, p.d, dark ? darkM : wallM, -p.w/2 + .125, wh/2, 0, gi);
+  if (dark) box(.25, wh, p.d, darkM, p.w/2 - .125, wh/2, 0, gi);
+  // outdoor pavilion: platform, columns, pergola
+  const go = new THREE.Group(); go.position.set(p.x, 0, p.z); outdoor.add(go);
+  box(p.w, .35, p.d, padM, 0, .175, 0, go);
+  const ch = p.group === 'arch' ? 2.8 : 3.8, cm = mat('#efe9df');
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.28, ch, .28, cm, sx*(p.w/2 - .3), .35 + ch/2, sz*(p.d/2 - .3), go);
+  const top = .35 + ch;
+  box(p.w, .2, .25, cm, 0, top, -p.d/2 + .3, go); box(p.w, .2, .25, cm, 0, top, p.d/2 - .3, go);
+  box(.25, .2, p.d, cm, -p.w/2 + .3, top, 0, go); box(.25, .2, p.d, cm, p.w/2 - .3, top, 0, go);
+  for (let x = -p.w/2 + 1.4; x < p.w/2 - .8; x += 1.3) box(.1, .12, p.d - .6, cm, x, top + .14, 0, go);
+  if (dark) box(p.w - 1, 3, .2, darkM, 0, .35 + 1.5, -p.d/2 + .5, go);
+  // shared exhibit group + room light
+  const g = new THREE.Group(); g.position.set(p.x, FLOOR.in, p.z); scene.add(g);
+  const lamp = new THREE.PointLight(0xffd7a8, 0, p.group === 'arch' ? 9 : 14, 1.6);
+  lamp.position.set(0, 3, 0); g.add(lamp);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(p.w, 4, p.d), new THREE.MeshBasicMaterial({visible:false}));
+  hit.position.y = 2; hit.userData.id = p.id; g.add(hit);
+  projGroups[p.id] = {g, lamp, hit, act:0, update:()=>{}};
+}
+
+/* ---------- exhibits ---------- */
+const white = mat('#fbfaf7'), grey = mat('#d9d5cd'), wood = mat('#c9b9a3'), dim = mat('#8a8780');
+
+// Haven: a home corner with a canary on the wall
+{
+  const {g} = projGroups.haven, p = byId.haven, back = -p.d/2 + .6;
+  box(5, .95, .7, grey, -1.5, .475, back, g);
+  box(5, .05, .75, white, -1.5, .975, back, g);
+  box(3.2, .45, 1.1, mat('#cfc6b8'), -2.6, .225, 2.6, g); box(3.2, .55, .25, mat('#cfc6b8'), -2.6, .7, 3.05, g);
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), mat('#ddd5c8')); rug.rotation.x = -Math.PI/2; rug.position.set(-1.6, .01, 1.2); rug.receiveShadow = true; g.add(rug);
+  cyl(.25, .2, .5, mat('#b8a990'), 3.6, .25, 2.8, g); sph(.55, mat('#8f9c86'), 3.6, .95, 2.8, g);
+  box(.9, .06, .5, white, 2.5, 1.9, -p.d/2 + .5, g);
+  const birdM = mat('#f2eee6', {emissive:'#000000'});
+  const bird = new THREE.Group(); bird.position.set(2.5, 2.25, -p.d/2 + .55); g.add(bird);
+  const body = sph(.32, birdM, 0, 0, 0, bird); body.scale.set(1.25, .95, .9);
+  sph(.2, birdM, .32, .22, 0, bird);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 10), mat('#c9b9a3')); beak.rotation.z = -Math.PI/2; beak.position.set(.58, .2, 0); bird.add(beak);
+  box(.35, .08, .2, birdM, -.45, -.05, 0, bird);
+  const hubM = mat('#1e2022', {emissive:'#000000'}); box(.55, .38, .06, hubM, -2.5, 1.2, back + .1, g);
+  const birdLight = new THREE.PointLight(0x3f7d4e, 0, 6, 1.6); birdLight.position.set(2.5, 2.2, -p.d/2 + 1.3); g.add(birdLight);
+  // air particles
+  const N = 220, pos = new Float32Array(N*3), sp = [];
+  for (let i = 0; i < N; i++){ pos[i*3] = (rnd()-.5)*7; pos[i*3+1] = rnd()*3.4 + .2; pos[i*3+2] = back + rnd()*4.5; sp.push(.2 + rnd()*.5); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pm = new THREE.PointsMaterial({color:'#9ea1a5', size:3, transparent:true, opacity:0, depthWrite:false});
+  const air = new THREE.Points(geo, pm); g.add(air);
+  const states = [['#3f7d4e', 'All clear'], ['#d2742c', 'Attention'], ['#a3322a', 'Get out']];
+  projGroups.haven.update = (t, a, dt) => {
+    const ph = (t % 7.5) / 7.5, k = ph < .45 ? 0 : ph < .75 ? 1 : 2;
+    const pulse = k === 2 ? .55 + .45 * Math.sin(t * 10) : 1;
+    const col = new THREE.Color(states[k][0]);
+    birdM.emissive.copy(col); birdM.emissiveIntensity = a * 1.6 * pulse;
+    birdLight.color.copy(col); birdLight.intensity = a * 14 * pulse;
+    hubM.emissive.copy(col); hubM.emissiveIntensity = a * .9;
+    pm.opacity = a * .75; pm.size = 3 * view.zoom; pm.color.set(k === 0 ? '#9ea1a5' : states[k][0]);
+    if (a > .01) for (let i = 0; i < N; i++){
+      pos[i*3+1] += sp[i] * dt * (k === 2 ? 1.8 : 1); pos[i*3] += Math.sin(t + i) * dt * .2;
+      if (pos[i*3+1] > 3.6) pos[i*3+1] = .2;
+    }
+    geo.attributes.position.needsUpdate = true;
+  };
+}
+
+// Crease: a writing table with a folding sheet
+{
+  const {g} = projGroups.crease;
+  const ty = .78;
+  box(3.4, .08, 2, wood, 0, ty, -.6, g);
+  for (const sx of [-1.5, 1.5]) for (const sz of [-1.45, .25]) box(.08, ty, .08, wood, sx, ty/2, sz, g);
+  box(.6, .45, .6, grey, 0, .45, 1, g); box(.6, .6, .08, grey, 0, .97, 1.28, g);
+  box(1.1, .5, .6, grey, -2.8, .25, -3.2, g);
+  function sheetTex(half){
+    const c = document.createElement('canvas'); c.width = 256; c.height = 384; const x = c.getContext('2d');
+    x.fillStyle = '#fbf9f4'; x.fillRect(0, 0, 256, 384);
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++){
+      x.strokeStyle = '#b87333'; x.lineWidth = 5; x.strokeRect(i*128 + 8, j*128 + 8, 112, 112);
+      x.strokeStyle = '#6c6c6c'; x.lineWidth = 3;
+      for (let l = 0; l < 3; l++){ x.beginPath(); const y = j*128 + 40 + l*22; x.moveTo(i*128 + 24, y); x.lineTo(i*128 + 60 + ((i + j + l + half) % 3) * 16, y); x.stroke(); }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  const W = 1.1, H = 1.6;
+  const left = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({map:sheetTex(0), side:THREE.DoubleSide, roughness:1}));
+  left.rotation.x = -Math.PI/2; left.position.set(-W/2, ty + .045, -.6); left.receiveShadow = true; g.add(left);
+  const hinge = new THREE.Group(); hinge.position.set(0, ty + .05, -.6); g.add(hinge);
+  const right = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({map:sheetTex(1), side:THREE.DoubleSide, roughness:1}));
+  right.rotation.x = -Math.PI/2; right.position.set(W/2, 0, 0); right.castShadow = true; hinge.add(right);
+  const cardM = new THREE.MeshBasicMaterial({color:'#ffe9c9', transparent:true, opacity:0});
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .5), cardM); card.position.set(0, ty + 1.3, -.6); g.add(card);
+  const note = textSprite('AI reflects only what meets', '#9a4f17'); note.position.set(0, ty + 1.75, -.6); note.material.opacity = 0; g.add(note);
+  projGroups.crease.update = (t, a) => {
+    const ph = (t % 7) / 7;
+    const f = ph < .3 ? ph/.3 : ph < .7 ? 1 : ph < .9 ? 1 - (ph - .7)/.2 : 0;
+    const e = f * f * (3 - 2*f);
+    hinge.rotation.z = a * e * Math.PI * .97;
+    const show = a * (ph > .32 && ph < .7 ? 1 : 0);
+    cardM.opacity += (show * .9 - cardM.opacity) * .1;
+    note.material.opacity = cardM.opacity;
+    card.quaternion.copy(cam.quaternion);
+  };
+}
+
+// MAS: negotiation room, two advisors, a trade track on the wall
+{
+  const {g} = projGroups.mas, p = byId.mas, back = -p.d/2 + .3;
+  box(4.2, .08, 1.6, white, 0, .76, .4, g);
+  for (const sx of [-1.9, 1.9]) for (const sz of [-.3, 1.1]) box(.08, .76, .08, white, sx, .38, sz, g);
+  const growth = mat('#c98b4a'), risk = mat('#5f7fa8');
+  for (const [sx, m] of [[-1, growth], [1, risk]]){
+    box(.7, .45, .7, m, sx*2.9, .45, .4, g); box(.1, .7, .7, m, sx*3.25, 1.0, .4, g);
+  }
+  const scrG = mat('#1e2022', {emissive:'#c98b4a', emissiveIntensity:0}), scrR = mat('#1e2022', {emissive:'#5f7fa8', emissiveIntensity:0});
+  const sg = box(.06, .6, 1, scrG, -1.3, 1.12, .4, g); sg.rotation.y = 0;
+  const sr = box(.06, .6, 1, scrR, 1.3, 1.12, .4, g);
+  box(7.2, .1, .1, dim, 0, 2.4, back, g);
+  const X = k => -3.6 + k / 650 * 7.2;
+  const best = box(.14, .7, .14, mat('#3f7d4e', {emissive:'#3f7d4e', emissiveIntensity:.4}), X(240), 2.4, back + .05, g);
+  const adviceM = mat('#d2742c', {emissive:'#d2742c', emissiveIntensity:.3});
+  const advice = box(.2, .5, .2, adviceM, X(50), 2.4, back + .12, g);
+  const lb = textSprite('Client\u2019s best: sell $240k', '#3f7d4e'); lb.position.set(X(240), 3.15, back + .3); lb.material.opacity = 0; g.add(lb);
+  const la = textSprite('AI advice: sell $50k', '#d2742c'); la.position.set(X(50) + .9, 1.75, back + .3); la.material.opacity = 0; g.add(la);
+  const offers = [0, 320, 10, 200, 30, 110, 50];
+  projGroups.mas.update = (t, a) => {
+    const ph = t % 9, step = Math.min(offers.length - 1, Math.floor(ph / .9));
+    const target = a > .5 ? offers[step] : 50;
+    advice.position.x += (X(target) - advice.position.x) * .12;
+    const turn = step % 2;
+    scrG.emissiveIntensity = a * (turn === 0 ? 1.4 : .4);
+    scrR.emissiveIntensity = a * (turn === 1 ? 1.4 : .4);
+    adviceM.emissiveIntensity = .3 + a;
+    lb.material.opacity = a; la.material.opacity = a * (step === offers.length - 1 ? 1 : .35);
+    la.position.x = advice.position.x + .9;
+  };
+}
+
+// ALAN: dark projection room, glowing globe
+{
+  const {g} = projGroups.alan;
+  const globe = new THREE.Group(); globe.position.set(0, 2, -1.6); g.add(globe);
+  sph(1.3, mat('#1a1f2b', {roughness:.6}), 0, 0, 0, globe);
+  function cities(n, thr){
+    const pts = [];
+    for (let i = 0; i < n; i++){
+      const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y*y), th = i * 2.399963;
+      const x = Math.cos(th) * r, z = Math.sin(th) * r;
+      const v = Math.sin(x*7 + 1) * Math.cos(z*6) + Math.sin(y*9 + x*3);
+      if (v > thr && Math.abs(y) < .85) pts.push(x*1.32, y*1.32, z*1.32);
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); return geo;
+  }
+  const m15 = new THREE.PointsMaterial({color:'#ffc77a', size:2, transparent:true, opacity:.15, depthWrite:false, blending:THREE.AdditiveBlending});
+  const m25 = new THREE.PointsMaterial({color:'#ffffff', size:2, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending});
+  globe.add(new THREE.Points(cities(5000, 1.05), m15), new THREE.Points(cities(5000, .7), m25));
+  box(.6, .35, .6, grey, 0, .175, 2.2, g);
+  const beamM = new THREE.MeshBasicMaterial({color:'#ffe2b8', transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending});
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(1.4, 3.6, 24, 1, true), beamM);
+  beam.rotation.x = Math.PI/2 + .4; beam.position.set(0, 1.2, .3); g.add(beam);
+  box(2.4, .4, .6, mat('#4a4d55'), 0, .2, 3.2, g);
+  const glow = new THREE.PointLight(0xffd29a, 0, 7, 1.6); glow.position.set(0, 2, -.3); g.add(glow);
+  projGroups.alan.update = (t, a, dt) => {
+    const grow = (Math.sin(t * .8) + 1) / 2;
+    globe.rotation.y += dt * (.08 + a * .25);
+    m15.opacity = .15 + a * .75; m15.size = 2.4 * view.zoom;
+    m25.opacity = a * grow * .9; m25.size = 2.2 * view.zoom;
+    beamM.opacity = a * .06; glow.intensity = a * 6;
+  };
+}
+
+// Architecture archive: plinths with white models
+{
+  const plinth = (g) => box(2.4, .9, 2.4, mat('#f2f0ea'), 0, .45, 0, g);
+  const mdl = mat('#fdfcf9');
+  const a = projGroups.myc.g; plinth(a); box(1.6, 1.6, .5, mdl, 0, 1.7, 0, a); for (let i = -2; i <= 2; i++) box(.08, 1.7, .7, mdl, i*.35, 1.75, .1, a);
+  const b = projGroups.museum.g; plinth(b); cyl(1, 1, .3, mdl, 0, 1.05, 0, b, 40); for (let i = 0; i < 6; i++){ const ang = i * 1.05; box(.35, .5, .35, mdl, Math.cos(ang)*.55, 1.4, Math.sin(ang)*.55, b); }
+  const c = projGroups.biochar.g; plinth(c); box(1.2, 1.4, 1, mdl, -.2, 1.6, 0, c); for (let i = 0; i < 3; i++){ const r = cyl(.05, .05, 1, mdl, .6, 1.4 + i*.3, -.3 + i*.3, c, 8); r.rotation.z = .6; }
+  const d = projGroups.proxy.g; plinth(d); for (let i = 0; i < 5; i++){ const w = box(1.9 - i*.3, .14, 1.9 - i*.32, mdl, .1*i, .97 + i*.14, -.08*i, d); w.rotation.y = i * .15; }
+  for (const id of ['myc', 'museum', 'biochar', 'proxy']) projGroups[id].update = () => {};
+}
+
+/* ---------- mode switch ---------- */
+let mode = 'in';
+function setMode(m){
+  mode = m;
+  document.body.classList.toggle('out', m === 'out');
+  $('mIn').classList.toggle('on', m === 'in'); $('mOut').classList.toggle('on', m === 'out');
+  indoor.visible = m === 'in'; outdoor.visible = m === 'out';
+  for (const id in projGroups) projGroups[id].g.position.y = FLOOR[m];
+  if (m === 'in'){
+    scene.fog = null;
+    hemi.color.set('#ffffff'); hemi.groundColor.set('#b9b3aa'); hemi.intensity = 1.2;
+    sun.color.set('#fff4e6'); sun.intensity = 2.2; sun.position.set(-18, 40, 22);
+    renderer.toneMappingExposure = 1.0;
+  } else {
+    scene.fog = new THREE.Fog('#9c8a86', 135, 230);
+    hemi.color.set('#8e9bc0'); hemi.groundColor.set('#5a4a3c'); hemi.intensity = .7;
+    sun.color.set('#ffae72'); sun.intensity = 2.6; sun.position.set(-45, 16, 20);
+    renderer.toneMappingExposure = 1.05;
+  }
+}
+$('mIn').onclick = () => setMode('in'); $('mOut').onclick = () => setMode('out');
+setMode('in');
+
+/* ---------- UI: index, panel, list ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups = [['ai', 'AI products'], ['arch', 'Architecture archive']];
+$('index').innerHTML = groups.map(([k, label]) => `<h3>${label}</h3>` +
+  P.filter(p => p.group === k).map(p => `<button type="button" data-id="${p.id}"><i></i><span>${esc(p.short || p.name)} <small>${esc(p.medium)}</small></span></button>`).join('')).join('');
+$('index').onclick = e => { const b = e.target.closest('button'); if (b) select(b.dataset.id); };
+$('index').onmouseover = e => { const b = e.target.closest('button'); hoverIdx = b ? b.dataset.id : null; };
+$('index').onmouseleave = () => hoverIdx = null;
+
+$('listRows').innerHTML = P.map(p => `<article><b>${esc(p.name)}</b><div>${esc(p.line)}<br><span>${esc(p.medium)} · ${esc(p.status)}${p.role ? ' · ' + esc(p.role) : ''}</span></div></article>`).join('');
+$('listBtn').onclick = () => $('list').classList.add('open');
+$('listClose').onclick = () => $('list').classList.remove('open');
+
+let selected = null, hovered = null, hoverIdx = null;
+function select(id){
+  selected = id;
+  const p = byId[id];
+  document.querySelectorAll('#index button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  if (!p){ goal.x = 0; goal.y = 0; goal.z = -1.5; goal.zoom = 1; $('panel').classList.remove('open'); return; }
+  const narrow = innerWidth < 700;
+  goal.x = p.x + (narrow ? 0 : 0); goal.y = narrow ? -2.2 : 1.2; goal.z = p.z;
+  goal.zoom = Math.min(3.2, BASE_H / (Math.max(p.w, p.d) * 1.85));
+  $('panel').innerHTML = `<div class="tags"><span>${esc(p.tier)}</span><span>${esc(p.medium)}</span></div>
+    <h2>${esc(p.name)}</h2><p>${esc(p.line)}</p>${p.body ? `<p>${esc(p.body)}</p>` : ''}
+    <dl>${p.role ? `<dt>Role</dt><dd>${esc(p.role)}</dd>` : ''}${p.team ? `<dt>Team</dt><dd>${esc(p.team)}</dd>` : ''}<dt>Context</dt><dd>${esc(p.status)}</dd></dl>
+    <div class="row"><button class="pill primary" type="button" disabled title="Not built in this greybox">View case study</button><button class="pill" type="button" id="back">Back to overview</button></div>
+    <p class="note" style="margin-top:14px">Draft copy from handoff notes. Case study pages come later.</p>`;
+  $('back').onclick = () => select(null);
+  $('panel').classList.add('open');
+}
+addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ $('list').classList.remove('open'); select(null); }
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !$('list').classList.contains('open')){
+    const i = selected ? P.findIndex(p => p.id === selected) : -1;
+    const n = e.key === 'ArrowRight' ? (i + 1) % P.length : (i - 1 + P.length) % P.length;
+    select(P[n].id);
+  }
+});
+
+/* ---------- pointer: hover, click, drag to turn ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(-9, -9);
+const hits = Object.values(projGroups).map(o => o.hit);
+let down = null, dragging = false;
+canvas.addEventListener('pointermove', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  const tip = $('tip'); tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px';
+  if (down){
+    const dx = e.clientX - down.x;
+    if (Math.abs(dx) > 5) dragging = true;
+    if (dragging) goal.az = Math.max(AZ0 - .6, Math.min(AZ0 + .6, down.az - dx * .004));
+  }
+});
+canvas.addEventListener('pointerleave', () => ndc.set(-9, -9));
+canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, az:goal.az}; dragging = false; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', e => {
+  if (!dragging){
+    if (e.pointerType !== 'mouse'){ ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); pick(); }
+    if (hovered) select(hovered); else if (selected) select(null);
+  }
+  down = null; dragging = false;
+});
+function pick(){
+  ray.setFromCamera(ndc, cam);
+  const h = ray.intersectObjects(hits, false)[0];
+  hovered = h ? h.object.userData.id : null;
+}
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+const tip = $('tip');
+function frame(){
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 4.5);
+  for (const key of ['x', 'y', 'z', 'zoom', 'az']) view[key] += (goal[key] - view[key]) * k;
+  const r = DIST * Math.cos(EL);
+  cam.position.set(view.x + Math.sin(view.az) * r, view.y + DIST * Math.sin(EL), view.z + Math.cos(view.az) * r);
+  cam.lookAt(view.x, view.y, view.z);
+  cam.zoom = view.zoom; cam.updateProjectionMatrix();
+
+  pick();
+  const focus = hovered || hoverIdx;
+  canvas.style.cursor = hovered ? 'pointer' : (down ? 'grabbing' : 'grab');
+  if (focus && focus !== selected){ const p = byId[focus]; tip.innerHTML = `<b>${esc(p.short || p.name)}</b><span>${esc(p.line)}</span>`; tip.style.opacity = hovered ? 1 : 0; }
+  else tip.style.opacity = 0;
+
+  const outside = mode === 'out';
+  for (const id in projGroups){
+    const o = projGroups[id];
+    const on = id === focus || id === selected ? 1 : 0;
+    o.act += (on - o.act) * (reduce ? 1 : 1 - Math.exp(-dt * 5));
+    const base = outside ? (byId[id].group === 'arch' ? 4 : 9) : 1.5;
+    o.lamp.intensity = base + o.act * (outside ? 26 : 30);
+    o.update(t, reduce ? Math.min(o.act, .35) : o.act, dt);
+  }
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body>
+</html>

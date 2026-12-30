@@ -192,6 +192,15 @@ test('preserves useful deep links and retires the game', async () => {
   has(await page('/about'), 'mailto:')
 })
 
+test('résumé includes the public PDF and direct contact without the old request form', async () => {
+  const html = await page('/resume')
+  has(html, 'mailto:linda_deng@mde.harvard.edu', 'https://lindaxiangyideng.com/',
+    'href="/resume/Linda-Deng-Resume.pdf"', 'download="Linda-Deng-Resume.pdf"', 'View PDF')
+  assert.doesNotMatch(html, /chatgpt\.site|tel:|please get in touch/)
+  const file = await readFile(new URL('../public/resume/Linda-Deng-Resume.pdf', import.meta.url))
+  assert.equal(file.subarray(0, 5).toString(), '%PDF-')
+})
+
 for (const [n, [key, slug, theme]] of pages.entries())
   test('standalone reader · ' + key, async () => {
     const path = '/work/' + slug

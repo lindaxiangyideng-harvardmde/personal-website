@@ -1,0 +1,107 @@
+.cv {
+  background: #f9f2e6;
+  font: 400 17px/1.58 DM, sans-serif;
+}
+.cv-wrap {
+  max-width: 1000px;
+  width: 86%;
+  margin-inline: auto;
+}
+.cv-garden {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 0 45px;
+}
+/* A still pane of the same glass as the garden entrance. */
+.cv-garden::before,
+.cv-garden::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cv-garden::before {
+  inset: -28px;
+  background: url('/garden/arrivals/stills/wide.webp') center 35% / cover;
+  filter: blur(13px) saturate(.8);
+}
+.cv-garden::after {
+  background:
+    linear-gradient(0deg, #f9f2e6, transparent 48%),
+    linear-gradient(90deg, #f6ead7ed 3%, #f6ead7cc 35%, transparent 78%),
+    url('/garden/arrivals/dew.webp') right center / auto 130% no-repeat,
+    linear-gradient(125deg, #dfededad, #fff2db59);
+}
+.cv-bar, .cv-links, .cv h3, .cv-back, .cv-download {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.cv-bar, .cv h3, .cv-paper .cv-links { justify-content: space-between }
+.cv-bar, .cv-links { font-size: 15px; font-weight: 550 }
+.cv-back { gap: 10px }
+.cv-back svg { width: 23px; color: var(--rust) }
+.cv-download {
+  gap: 14px;
+  border-radius: 32px;
+  padding: 10px 19px;
+  background: var(--green);
+  color: var(--cream);
+}
+.cv-download span { font-size: 20px; line-height: 1 }
+.cv h1 {
+  margin: 52px 0 3px;
+  font: 550 clamp(64px, 8vw, 108px)/.97 CG, serif;
+  letter-spacing: -.055em;
+}
+.cv-role { color: #8b381a; font: italic 500 clamp(28px, 3vw, 40px)/1.1 CG, serif }
+.cv-garden .cv-links { margin-top: 26px }
+.cv-paper {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+}
+.cv-paper > * {
+  margin: 0;
+  border-top: var(--line);
+  padding-block: 36px;
+}
+.cv-paper .cv-links { grid-column: 1 / -1 }
+.cv h2 { font-size: clamp(30px, 3vw, 39px); color: var(--green); padding-right: 16px }
+.cv h3 {
+  font: 650 1.18em/1.3 DM, sans-serif;
+  align-items: baseline;
+  letter-spacing: -.035em;
+  margin-bottom: 7px;
+}
+.cv small { font: 500 14px/1.4 DM, sans-serif; text-transform: none; letter-spacing: 0; color: #685542 }
+.cv article + article { margin-top: 34px }
+.cv p + p { margin-top: 12px }
+.cv-position, .cv article > a { font-size: .94em; color: #853914; font-weight: 550 }
+.cv article > a { display: inline-block; margin-top: 12px }
+.cv dl { display: grid; grid-template-columns: auto 1fr; gap: 14px 22px }
+.cv dt { font-weight: 600 }
+.cv dd { margin: 0 }
+@media (max-width: 760px) {
+  .cv { font-size: 16px }
+  .cv-wrap { width: 88% }
+  .cv-garden { padding: 20px 0 30px }
+  .cv-garden::before { background-position: 76% 32%; filter: blur(9px) }
+  .cv-garden::after {
+    background:
+      linear-gradient(0deg, #f9f2e6, transparent 58%),
+      linear-gradient(100deg, #f6ead7ef, #f6ead7ac 50%, transparent 100%),
+      url('/garden/arrivals/dew.webp') right center / auto 105% no-repeat,
+      #fff1dc4d;
+  }
+  .cv-links, .cv-bar { font-size: 14px; gap: 10px 16px }
+  .cv-download { padding: 10px 14px; gap: 8px }
+  .cv-garden .cv-links a:first-child { flex-basis: 100% }
+  .cv-paper { display: block }
+  .cv h2 { padding: 26px 0 17px; font-size: 34px }
+  .cv-paper h2 + * { border: 0; padding: 0 0 28px }
+  .cv dl { display: block }
+  .cv dt { margin-top: 14px }
+}

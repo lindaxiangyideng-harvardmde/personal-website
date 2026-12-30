@@ -3,6 +3,7 @@
 #   CLOUDFLARE_API_TOKEN   – API token from the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  – the Cloudflare account ID
 name: Deploy to Cloudflare
+run-name: Publish portfolio at ${{ github.sha }}
 
 on:
   push:

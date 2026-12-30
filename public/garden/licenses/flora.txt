@@ -1,0 +1,20 @@
+Poly Haven CC0 1.0 https://polyhaven.com/license
+Fern 02 by Rob Tuytel (scanning) and Rico Cilliers (modeling)
+https://polyhaven.com/a/fern_02
+https://api.polyhaven.com/files/fern_02
+1K glTF + shared binary, diffuse JPG and alpha PNG. Local loader reads mesh data only, remaps materials, varies placement and scale.
+Shrub 03 by Rico Cilliers
+https://polyhaven.com/a/shrub_03
+https://api.polyhaven.com/files/shrub_03
+1K diffuse JPG and alpha PNG. Selected leaves mapped onto folded geometry. No shrub mesh included.
+Tree Small 02 by Rico Cilliers
+https://polyhaven.com/a/tree_small_02
+Jacaranda Tree by Rico Cilliers with guidance by Rob Tuytel
+https://polyhaven.com/a/jacaranda_tree
+CC0 1.0, 1K diffuse and alpha leaf atlases only. Tree trunks, boughs and leaflet placement generated locally.
+
+Periwinkle Plant by Amal Kumar, Poly Haven, CC0 1.0
+https://polyhaven.com/a/periwinkle_plant
+https://api.polyhaven.com/files/periwinkle_plant
+https://creativecommons.org/publicdomain/zero/1.0/
+vinca.bin contains local positions, UVs and indices from 1K glTF meshes 1, 0 and 4, repacked by vinca_pack.py. vinca.jpg and vinca-alpha.png are the 1K diffuse and opacity atlases. Rotated, scaled and planted in groups, with selected leaf regions also mapped on rose and cherry shoots.

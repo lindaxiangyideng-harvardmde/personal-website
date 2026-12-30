@@ -1,0 +1,803 @@
+/* The default entrance and arrival studies share this sheet. All light, glass and ink
+   live behind the existing type, choices, settings and project links. */
+#arrival {
+  --time: 3.6s;
+  --art: url('/garden/arrivals/stills/wide.webp?court=3');
+  --dew: url('/garden/arrivals/dew.webp');
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  container-type: size;
+  animation-name: garden-arrival;
+}
+#arrival[data-slow] {
+  --time: 7.2s;
+}
+#arrival[data-study='dew'] {
+  --time: 5.4s;
+}
+#arrival[data-study='dew'][data-slow] {
+  --time: 10.8s;
+}
+#arrival,
+#arrival * {
+  pointer-events: none;
+  animation-duration: var(--time);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.38, 0.02, 0.38, 0.98);
+}
+@keyframes garden-arrival {
+  0%,
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+body:is(.clean, .portrait, .inspect) #arrival,
+#arrival:not([data-study='dew'], [data-study='ink']) .pane {
+  display: none;
+}
+#arrival .plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 160vh);
+  width: max(100cqw, 160cqh);
+  aspect-ratio: 1720/1075;
+}
+@media (min-width: 640px) and (aspect-ratio > 11/10) {
+  #arrival[data-still] .plate {
+    left: 66.05%;
+    transform: translate(-66.05%, -50%);
+  }
+}
+#arrival .plate :where(div) {
+  position: absolute;
+  inset: 0;
+}
+#arrival .pane {
+  left: 35.32%;
+  right: 1.96%;
+  top: -10.3%;
+  border-radius: 50% 50% 0 0 / 33.6% 33.6% 0 0;
+  overflow: hidden;
+}
+#arrival .plate .frost {
+  inset: 9.33% -3.1% 0 -56.32%;
+}
+@media (max-aspect-ratio: 11/10) {
+  #arrival {
+    --art: url('/garden/arrivals/stills/tablet.webp?court=3');
+  }
+  #arrival .plate {
+    aspect-ratio: 1120/1475;
+    width: max(100vw, 75.94vh);
+    width: max(100cqw, 75.94cqh);
+  }
+  #arrival .plate .pane,
+  #arrival .plate .frost {
+    inset: 0;
+    border-radius: 0;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #arrival {
+    --art: url('/garden/arrivals/stills/tall.webp?court=3');
+  }
+  #arrival .plate {
+    aspect-ratio: 780/1688;
+    width: max(100vw, 46.21vh);
+    width: max(100cqw, 46.21cqh);
+  }
+}
+
+/* B · Only the space inside the stone return steams up. The glass has
+   a warm opening facing the far arch and a cooler, slower-drying perimeter. */
+#arrival .pane .frost {
+  background: var(--art) center/cover;
+  filter: blur(clamp(7px, 1vw, 18px)) saturate(0.81);
+  mask-image: radial-gradient(ellipse 25% 53% at 66% 52%, #0006, #000b 38%, black 81%);
+  transform: scale(1.038);
+  animation-name: frost;
+}
+@keyframes frost {
+  0%,
+  14% {
+    opacity: 0.98;
+  }
+  43% {
+    opacity: 0.41;
+  }
+  64%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival .pane .breath {
+  background:
+    radial-gradient(ellipse at 67% 26%, #ffebbf82, transparent 48%),
+    linear-gradient(142deg, #d0e4eada, #f3f2de92 53%, #b4c8bb88);
+  animation-name: exhale;
+}
+@keyframes exhale {
+  0%,
+  9% {
+    opacity: 0.77;
+  }
+  34% {
+    opacity: 0.34;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival .beads,
+#arrival .rim {
+  background: var(--dew) center/100% 100% no-repeat;
+}
+#arrival .beads {
+  mask-image: radial-gradient(ellipse 63% 74% at 50% 54%, black 37%, transparent 79%);
+  animation-name: centre-dry;
+}
+@keyframes centre-dry {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival .rim {
+  background-image: var(--dew), linear-gradient(124deg, #d5ebf2c9, #fff8db93 43%, #dfdfccdb);
+  mask-image: radial-gradient(ellipse 63% 74% at 50% 54%, transparent 21%, black 77%);
+  animation-name: edge-dry;
+}
+@keyframes edge-dry {
+  0%,
+  37% {
+    opacity: 1;
+  }
+  61% {
+    opacity: 0.66;
+  }
+  87%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival .pane .run i {
+  position: absolute;
+  left: 13%;
+  top: 33%;
+  width: clamp(5px, 0.76vw, 13px);
+  aspect-ratio: 0.79;
+  border-radius: 53% 47% 46% 54% / 65% 65% 36% 35%;
+  background:
+    radial-gradient(ellipse 27% 18% at 68% 26%, #fffef1, transparent 81%),
+    radial-gradient(ellipse 68% 52% at 40% 91%, #fffddbde 10%, #f4f8ed1c 75%),
+    linear-gradient(153deg, #30361085, #42433734 60%, #6d6334ac);
+  box-shadow:
+    -0.5px 1px 1px #3d331f77,
+    inset 0 -1px 0.5px #fff8d4cf;
+  animation-name: slip;
+}
+#arrival .pane .run i:nth-child(2) {
+  left: 88%;
+  top: 22%;
+  animation-delay: calc(0.14 * var(--time));
+  width: clamp(6px, 0.94vw, 14px);
+}
+#arrival .pane .run i:nth-child(3) {
+  left: 69%;
+  top: 15%;
+  animation-delay: calc(0.05 * var(--time));
+  width: clamp(4px, 0.61vw, 9px);
+}
+@keyframes slip {
+  0%,
+  12% {
+    opacity: 0.96;
+    transform: translateY(0);
+  }
+  26% {
+    transform: translate(-8%, 160%) scaleY(1.16);
+  }
+  36% {
+    opacity: 0.97;
+    transform: translate(8%, 410%) scaleY(0.95);
+  }
+  45% {
+    transform: translateY(431%);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: translate(14%, 765%) scale(0.72, 1.16);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  #arrival .pane .run i {
+    width: 7.5px;
+  }
+  #arrival .pane .frost {
+    mask-image: radial-gradient(ellipse 41% 33% at 50% 49%, #0005, #000a 38%, black 81%);
+    filter: blur(8px) saturate(0.81);
+  }
+  #arrival .pane .beads,
+  #arrival .pane .rim {
+    background-size:
+      145% 100%,
+      100% 100%;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #arrival .pane .beads,
+  #arrival .pane .rim {
+    background-size:
+      198% 69%,
+      100% 100%;
+    background-position:
+      45% 3%,
+      center;
+  }
+}
+
+/* The live opening uses the spring line and stone trim of portal.js.
+   The still keeps its own object-fit crop until WebGL is ready. */
+#conservatory #arrival .frost canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: none;
+}
+#arrival:is([data-study='dew'], [data-study='ink']):not([data-still]) .plate {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+@media (min-width: 640px) and (aspect-ratio > 11/10) {
+  #arrival:is([data-study='dew'], [data-study='ink']):not([data-still]) .pane {
+    --trim: 3.2cqw;
+    left: calc(var(--panel) + var(--trim));
+    right: calc(0.63 * var(--trim));
+    top: -10.1%;
+    border-radius: 50% 50% 0 0 / 32.24% 32.24% 0 0;
+  }
+  #arrival:is([data-study='dew'], [data-study='ink']):not([data-still]) .pane .frost {
+    inset: 10.1cqh auto auto calc(0px - var(--panel) - var(--trim));
+    width: 100cqw;
+    height: 100cqh;
+  }
+}
+@media (max-width: 639px) {
+  #arrival:is([data-study='dew'], [data-study='ink']):not([data-still]) .plate :is(.pane, .frost) {
+    inset: 0;
+    border-radius: 0;
+  }
+}
+/* B · The illuminated layer is registered to the mullions and water, so
+   only the intensity changes. No moving sun sprite or sliding light bars. */
+#arrival .proof,
+#conservatory #arrival .proof canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: none;
+  opacity: 1;
+  filter: none;
+}
+#arrival .proof:not([data-ready]) canvas {
+  visibility: hidden;
+}
+#arrival[data-study='dew'] .proof .ink {
+  animation-name: sunmist;
+}
+@keyframes sunmist {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.62;
+  }
+  81%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival[data-study='dew'] .proof .wash {
+  animation-name: through-glass;
+  mask-image: linear-gradient(175deg, #000 12%, #000c 42%, #0009 60%, #000 85%);
+}
+@keyframes through-glass {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  51% {
+    opacity: 0.99;
+  }
+  58% {
+    opacity: 0.82;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* C · Structural ink first. The second, finer pass dries into the paper.
+   Keep both passes registered even in a very narrow crop. */
+/* When 3D becomes ready mid-stroke, develop the drawing onto its own
+   source first. Input can always dismiss both layers immediately. */
+#conservatory #arrival .exposure {
+  display: none;
+}
+#conservatory #arrival:is([data-study='drawing'], [data-study='ink']):not([data-still]) .exposure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: none;
+  animation: paper-source var(--time) ease both;
+}
+#arrival:is([data-study='drawing'], [data-study='ink'])[data-still]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--art) center/cover;
+  animation: paper-source var(--time) ease both;
+}
+@keyframes paper-source {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival:is([data-study='drawing'], [data-study='ink']) .proof {
+  background: radial-gradient(ellipse at 64% 42%, #fffbf0, #f4e9d4 88%);
+  animation-name: paper;
+}
+#arrival:is([data-study='drawing'], [data-study='ink']) .ink {
+  animation-name: etch;
+}
+#arrival:is([data-study='drawing'], [data-study='ink']) .wash {
+  animation-name: stippling;
+}
+#arrival .proof:is([data-ready='drawing'], [data-ready='ink']) canvas {
+  mask-image: linear-gradient(123deg, #000 32%, #0008 43%, transparent 58%);
+  mask-size: 320% 100%;
+}
+@keyframes paper {
+  0%,
+  39% {
+    opacity: 0.958;
+  }
+  54% {
+    opacity: 0.67;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes etch {
+  0%,
+  6% {
+    mask-position: 100% 0;
+    opacity: 0.2;
+  }
+  37% {
+    mask-position: 0 0;
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  77%,
+  100% {
+    mask-position: 0 0;
+    opacity: 0;
+  }
+}
+@keyframes stippling {
+  0%,
+  12% {
+    mask-position: 100% 0;
+    opacity: 0;
+  }
+  40% {
+    mask-position: 0 0;
+    opacity: 0.92;
+  }
+  53% {
+    opacity: 0.75;
+  }
+  72%,
+  100% {
+    mask-position: 0 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #arrival:not([data-replay]) {
+    display: none;
+  }
+}
+
+/* Review controls are present on the comparison URL only. */
+#arrival-dock {
+  position: fixed;
+  z-index: 12;
+  bottom: 4.1vh;
+  left: 56%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 4px;
+  align-items: center;
+  gap: 1px;
+  background: #fff9efef;
+  color: #372c23;
+  border: 1px solid #44270d22;
+  border-radius: 36px;
+  box-shadow: 0 3px 15px #381d0914;
+  font:
+    520 13px/1.24 DM,
+    sans-serif;
+}
+#arrival-dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 40px;
+  min-height: 38px;
+  border-radius: 28px;
+  touch-action: manipulation;
+}
+#arrival-dock [data-show] {
+  padding-inline: 12px;
+}
+#arrival-dock b {
+  color: #9f4618;
+  font-weight: 700;
+  font-size: 12px;
+}
+#arrival-dock i {
+  height: 19px;
+  border-left: 1px solid #58371852;
+  margin-inline: 4px;
+}
+#arrival-dock button[aria-pressed='true'] {
+  color: white;
+  background: #234339;
+}
+#arrival-dock button[aria-pressed='true'] b {
+  color: #f3d2a6;
+}
+#arrival-dock button:hover:not([aria-pressed='true']) {
+  background: #eadbc9;
+}
+#arrival-dock button:focus-visible {
+  outline-offset: 1px;
+}
+#arrival-dock button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+}
+body:is(.clean, .portrait, .inspect) #arrival-dock,
+body:has(#junction[hidden]) #arrival-dock {
+  display: none;
+}
+@media (max-width: 1200px) and (min-aspect-ratio: 11/10) {
+  #arrival-dock [data-show] span {
+    display: none;
+  }
+  #arrival-dock {
+    left: 55%;
+  }
+}
+@media (pointer: coarse) {
+  #arrival-dock button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 935px), (max-aspect-ratio: 11/10) {
+  #arrival-dock {
+    left: 50%;
+    bottom: max(env(safe-area-inset-bottom), 2.4svh);
+    max-width: 97vw;
+  }
+  #conservatory:has(#arrival-dock):has(#junction:not([hidden])) :is(footer, #clean, #hint) {
+    visibility: hidden;
+  }
+  body:not(.garden-ready) #conservatory:has(#arrival-dock) #opening {
+    inset: calc(max(env(safe-area-inset-top), 3svh) + 57px) auto auto var(--pad);
+    padding: 5px 11px;
+    border-radius: 19px;
+    background: #fff9efda;
+    transform: none;
+    font-size: 11px;
+    max-width: 68vw;
+  }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  #conservatory:has(#arrival-dock):has(#junction:not([hidden])) #salon {
+    right: var(--pad);
+  }
+  body:not(.garden-ready) #conservatory:has(#arrival-dock) #opening {
+    inset: auto auto 6svh var(--pad);
+    padding: 0;
+    background: none;
+    max-width: 26vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 445px) {
+  #arrival-dock {
+    font-size: 12px;
+  }
+  #arrival-dock [data-show] {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 365px) {
+  #arrival-dock [data-show] b {
+    display: none;
+  }
+  #arrival-dock [data-show] {
+    padding-inline: 9px;
+  }
+  #arrival-dock i {
+    margin-inline: 1px;
+  }
+}
+
+/* C+ · Let the same paper go transparent nearest the distant opening
+   first. The moisture on the near plane catches light as colour returns. */
+#arrival .condensation,
+#arrival[data-study='ink'] .pane :is(.frost, .breath, .beads, .rim) {
+  display: none;
+}
+#arrival[data-study='ink'] .plate {
+  z-index: 1;
+}
+#arrival[data-study='ink'] .proof {
+  background: none;
+  animation-name: develop;
+}
+#arrival[data-study='ink'] .proof::before,
+#arrival[data-study='ink'] .proof::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 65% 45%, #fffaf0, #f5e9d4 87%);
+  animation: wet-paper var(--time) ease-in-out both;
+}
+#arrival[data-study='ink'] .proof::after {
+  mask-image: radial-gradient(ellipse 33% 58% at 66% 52%, transparent 8%, #0005 45%, black 92%);
+  animation-name: paper-edge;
+}
+#arrival[data-study='ink'] .proof canvas {
+  z-index: 1;
+}
+/* A full graphite study precedes the wash. The worker may finish after
+ the CSS clock starts, so never hide its first available strokes behind a sweep. */
+#arrival[data-study='ink'] .proof[data-ready] canvas {
+  mask-image: none;
+}
+#arrival[data-study='ink'] .proof .ink {
+  animation-name: graphite;
+}
+#arrival[data-study='ink'] .proof .wash {
+  animation-name: watercolour;
+}
+@keyframes graphite {
+  0%,
+  54% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.82;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes watercolour {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0.76;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes develop {
+  0%,
+  59% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.87;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes wet-paper {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.62;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes paper-edge {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  69% {
+    opacity: 0.64;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival[data-study='ink'] .pane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(139deg, #cbe0e5, #fff8df 53%, #ccd8cc);
+  mask-image: radial-gradient(ellipse 63% 66% at 50% 54%, transparent 22%, #0004 51%, #000 92%);
+  animation: glass-edge var(--time) ease-in-out both;
+}
+#conservatory #arrival[data-study='ink'] .condensation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: none;
+  animation-name: glass-beads;
+}
+@keyframes glass-edge {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.42;
+  }
+  61% {
+    opacity: 0.33;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glass-beads {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 0.87;
+  }
+  54% {
+    opacity: 0.78;
+  }
+  74% {
+    opacity: 0.24;
+  }
+  87%,
+  100% {
+    opacity: 0;
+  }
+}
+#arrival[data-study='ink'] .run {
+  animation: glass-beads var(--time) ease-in-out both;
+}
+#arrival[data-study='ink'] .run i {
+  animation-duration: calc(0.76 * var(--time));
+  animation-delay: calc(0.2 * var(--time));
+}
+#arrival[data-study='ink'] .run i:nth-child(2) {
+  animation-delay: calc(0.29 * var(--time));
+}
+#arrival[data-study='ink'] .run i:nth-child(3) {
+  animation-delay: calc(0.16 * var(--time));
+}
+@media (max-aspect-ratio: 11/10) {
+  #arrival[data-study='ink'] .proof::after {
+    mask-image: radial-gradient(ellipse 62% 39% at 50% 49%, transparent 14%, #0005 43%, black 96%);
+  }
+  #arrival[data-study='ink'] .pane {
+    mask-image: linear-gradient(black 54%, transparent 70%);
+  }
+}
+@media (max-width: 520px) {
+  #arrival-dock [data-show] span {
+    display: none;
+  }
+  #arrival-dock [data-show] b {
+    display: inline;
+    font-size: 14px;
+  }
+  #arrival-dock [data-show] {
+    padding-inline: 7px;
+  }
+}
+
+/* The bay spans tan(vertical FOV / 2) = .75. Match optics.mjs before
+   hydration. The stone portal follows the viewport, independent of the lens. */
+@media (min-width: 640px) and (aspect-ratio > 11/10) {
+  .entryStill[data-bay], #arrival[data-study='dew'][data-still] {
+    --gate: max(43.66vw, 75vh / tan(max(27.5deg, atan2(76.5vh, 100vw) + 2.5deg)));
+  }
+  .entryStill[data-bay] {
+    display: block;
+    overflow: hidden;
+  }
+  .entryStill[data-bay] img {
+    position: absolute;
+    inset: 50% auto auto 66.05%;
+    transform: translate(-50%, -50%);
+    width: calc(var(--gate) * 14 / 9);
+    height: var(--gate);
+    max-width: none;
+    object-fit: fill;
+  }
+  .entryStill[data-bay]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/garden/arrivals/stills/jamb.webp') center / 100% 100% no-repeat;
+  }
+  #arrival[data-study='dew'][data-still] .plate {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    aspect-ratio: auto;
+  }
+  #arrival[data-study='dew'][data-still] .pane .frost {
+    background: url('/garden/arrivals/stills/bay.webp') calc(50% + 16.05vw) 50% /
+      auto var(--gate) no-repeat;
+    transform: none;
+  }
+}

@@ -1,0 +1,38 @@
+<div class="hero"><div>
+<div class="eyebrow">Physical AI products　 /　 01</div>
+<h1>Haven</h1>
+<p>A canary for <br>the air at home.</p>
+<a class="cta" href="#signals">Try the signals <span>↓</span></a>
+</div><small>Harvard · STU 1231　 /　 Fall 2026</small></div>
+<section class="grid" id="overview">
+<div><h2><span>01</span>The question</h2><nav class="index"><a href="#signals">The signals</a><a href="#inside">Inside Haven</a><a href="#test">Prototype &amp; limits</a></nav></div>
+<div class="copy"><h3 class="question">How can you notice a change in the air without checking a screen?</h3>
+<p>We built an indoor air monitor in the shape of a canary. A glow catches your eye across the room. A chirp calls for attention. The home hub and phone show which room and which reading changed.</p>
+<dl><div><dt>My role</dt><dd>3D modeling, assembly drawings, animation and sensor software.</dd></div>
+<div><dt>Team</dt><dd>Aino Halonen, Jiaming Jessy Li and Linda Deng</dd></div></dl></div></section>
+<div class="rooms">
+<img loading="lazy" decoding="async" src="/garden/media/kitchen.webp" alt="In daylight, Haven glows beside the sink while someone prepares food.">
+<img loading="lazy" decoding="async" src="/garden/media/bedroom.webp" alt="After dark, the glowing bird sits on a ledge above a child’s bed.">
+</div>
+<section class="dark" id="signals"><div class="row"><h2><span>02</span>Read the light</h2><p>Choose a state to see how the bird and the phone communicate the same change.</p></div>
+<div class="stage"><img loading="lazy" decoding="async" id="bird" width="1200" height="675" style="height:auto" src="/garden/media/bird-attention.webp" alt="Haven glowing amber"><img loading="lazy" decoding="async" id="phone" src="/garden/media/attention.webp" alt="Attention on the mobile dashboard"></div>
+<div class="controls" role="group" aria-label="Air quality state">
+<button style="--dot:#639868" aria-pressed="false">All clear</button>
+<button style="--dot:#d89023" aria-pressed="true">Attention</button>
+<button style="--dot:#d85434" aria-pressed="false">Danger</button></div>
+<p id="status" aria-live="polite">An amber glow invites a closer look. The phone identifies the room that needs attention.</p>
+</section>
+<section id="inside">
+<div class="grid"><h2><span>03</span>Inside Haven</h2><div class="copy"><h3>One bird, two sensing units.</h3>
+<p>The bird senses carbon monoxide and methane. The nest tracks fine particles, carbon dioxide, nitrogen oxides and volatile organic compounds. Each unit sends its readings to a hub in the home.</p>
+<a class="pdf" href="/garden/media/Assembly.pdf" target="_blank" rel="noopener">Assembly drawings　 PDF ↗</a></div></div>
+<figure class="assembly">
+<img loading="lazy" decoding="async" id="parts" src="/garden/media/fold/0.webp" width="1024" height="960" style="height:auto" draggable="false" alt="Haven assembly showing the shell, internal electronics and nest">
+<label>Assembled <input type="range" min="0" max="72" value="0" aria-label="Exploded view"> Exploded</label>
+<figcaption>Drag the drawing or slider to explore</figcaption>
+</figure>
+<div class="split"><h3>What does the camera see?</h3><div><p>The hub looks for tiny shifts in the background as air moves in front of the camera. This technique is called background-oriented schlieren.</p><p>Video stays in the home. A manual tuning session can save a clip on the hub. Privacy mode blocks recording while detection continues.</p></div></div></section>
+<section id="test" class="line"><div class="grid"><h2><span>04</span>In the room</h2><div class="copy"><h3>From render to prototype.</h3><p>The kitchen test shows the wired prototype and its hub. The light sequence above illustrates the intended interface. The physical prototype used a different LED palette.</p></div></div>
+<figure class="media"><video controls playsinline muted preload="none" poster="/garden/media/room.webp" src="/garden/media/demo.mp4#t=0.8" aria-label="Silent kitchen demonstration of the working bird and home hub"></video><figcaption>Fig. 02　 /　 Kitchen demonstration · 30 s excerpt · Silent</figcaption></figure>
+<div class="split"><h3>What remains untested</h3><p>We tested optical plume detection only on synthetic scenes. The methane sensor was not calibrated for absolute concentrations. Haven is a research prototype, not a certified alarm.</p></div>
+</section>

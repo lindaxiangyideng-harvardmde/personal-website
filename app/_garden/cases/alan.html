@@ -1,0 +1,62 @@
+<div class="hero"><div>
+<div class="eyebrow">Digital AI products　 /　 01</div>
+<h1>ALAN</h1>
+<p>Artificial light <br>at night.</p>
+<a class="cta" href="#compare">Compare two skies <span>↓</span></a>
+</div><small>Interactive data story　 /　 Fall 2026</small></div>
+<section class="grid" id="overview">
+<div><h2><span>01</span>The question</h2><nav class="index"><a href="#earth">Earth after dark</a><a href="#compare">Two measured skies</a><a href="#eyes">Species vision</a><a href="#replies">Firefly signals</a><a href="#impacts">Patterns across species</a></nav></div>
+<div class="copy"><h3 class="question">What happens when a city’s lights compete with a firefly’s flash?</h3>
+<p>We built an interactive story that moves from satellite views of Earth to the wavelengths reaching an animal’s eye. The opening globe compares night lights in 2015 and 2025. Here, we follow one thread of that story through two Pennsylvania skies and a laboratory study of fireflies.</p>
+<dl><div><dt>Team</dt><dd>Alexander Bohlin and Linda Deng</dd></div><div><dt>Format</dt><dd>Interactive atlas, 3D spectra and ecological research</dd></div></dl></div></section>
+<section class="lab" id="earth"><h2><span>02</span>Earth after dark</h2>
+<p>Turn the globe, then slide the divider over a city to compare its lights ten years apart.</p>
+<div class="orb"><canvas aria-label="Earth at night, drag to rotate" tabindex="0"></canvas>
+<div class="cut"></div><input aria-label="2015 and 2025 divider" type="range" min="0" max="100" value="50"></div>
+<div class="years"><button data-year="100">← 2015</button><button data-year="50">Compare</button><button data-year="0">2025 →</button></div>
+<p class="key">EOG VIIRS annual radiance · Gold is a display tint. The two annual products use different processing versions. Some places grew brighter, others dimmer.</p></section>
+<div class="night-pair">
+<figure><img loading="lazy" decoding="async" src="/garden/media/philadelphia_parlette.jpg" alt="Philadelphia’s illuminated skyline reflected on the water"><figcaption>Philadelphia　 /　 City</figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="/garden/media/cherry_springs_haleyread23.jpg" alt="Stars above the dark horizon at Cherry Springs"><figcaption>Cherry Springs　 /　 Rural</figcaption></figure>
+</div>
+<section id="compare">
+<div class="row"><h2><span>03</span>Two measured skies</h2><p>Drag the brass divider to compare the same wavelengths at both sites. Look for the amber peak in Philadelphia.</p></div>
+<iframe title="Philadelphia and Cherry Springs measured spectra. Use the divider or arrow keys." loading="lazy" data-src="/garden/nights.html"></iframe>
+<p class="note">Each layer shows one of 240 nighttime spectra per site. Wavelength runs left to right. Height shows irradiance on a logarithmic scale. In the amber band (570–615 nm), median irradiance in Philadelphia was about <em>150×</em> that at Cherry Springs.</p>
+<p><a href="https://doi.org/10.1038/srep26756" target="_blank" rel="noopener">Spitschan et al. (2016) ↗</a>　·　Measurements from June 30 to July 19, 2014</p>
+</section>
+<section class="lab" id="eyes"><h2><span>04</span>Whose eyes?</h2>
+<p>Choose a species to see which wavelengths its visual receptors respond to. Each curve is scaled to its own peak.</p>
+<div class="choices"></div>
+<iframe loading="lazy" title="Receptor responses at both sites" id="cloud" data-src="/garden/nights.html#species"></iframe>
+<p class="key">Drag the divider to compare how the two skies stimulate the selected receptors. Cloud colors identify receptor channels. Point positions are illustrative.</p><div id="curve"></div><p id="peaks" aria-live="polite"></p>
+<p class="key">The human reference uses night vision. Animal curves are provisional models. These colors identify wavelength bands and do not reproduce an animal’s experience.</p></section>
+<section id="replies" class="grid">
+<h2><span>05</span>Will she reply?</h2>
+<div class="copy"><h3 class="question">For fireflies, light is also their language.</h3><p>In a separate laboratory experiment, researchers measured how often female <i>Photinus obscurellus</i> answered courtship flashes under different lights.</p>
+<figure><div class="reply">Darkness<i style="--amount:98.7%;--bar:#263f39"></i><b>98.7%</b></div>
+<div class="reply">Dim red<i style="--amount:48.6%;--bar:#ad4837"></i><b>48.6%</b></div>
+<div class="reply">Dim blue<i style="--amount:36.1%;--bar:#527399"></i><b>36.1%</b></div>
+<div class="reply">Dim warm white<i style="--amount:11.6%;--bar:#c89d64"></i><b>11.6%</b></div>
+<div class="reply">Bright cool white<i style="--amount:10.3%;--bar:#819799"></i><b>10.3%</b></div>
+<div class="reply">Bright amber<i style="--amount:0%;--bar:#c37724"></i><b>0%</b></div>
+<figcaption>Female response rate　 /　 Selected lab conditions</figcaption></figure>
+<p>Both brightness and color vary across these conditions. The results cannot predict reply rates at either Pennsylvania site.</p>
+<a class="pdf" href="https://doi.org/10.1111/icad.12487" target="_blank" rel="noopener">Owens &amp; Lewis (2021) ↗</a></div></section>
+<section class="lab" id="impacts"><h2><span>06</span>Patterns across species</h2>
+<p>Each dot is one measured effect. Switch from the size of the change to the share of records in each species group.</p>
+<div id="modes"><button aria-pressed="true">Dot plot</button><button aria-pressed="false">Species share</button><select aria-label="Response category"><option value="">All responses</option><option>Behaviour</option><option>Physiology</option><option value="LHT">Life history</option><option>Population</option><option>Community</option></select></div>
+<div id="results"><canvas aria-label="Effect magnitude by species group"></canvas><div id="counts"></div></div>
+<p id="record" aria-live="polite"></p>
+<p class="key">Select a group to highlight it or a dot to read the measurement. Dot size represents absolute Hedges’ g, capped at 10 on a log(1 + |g|) scale. Sector area shows the share of records, not ecological risk.</p></section>
+<section id="method" class="line">
+<div class="grid"><h2><span>07</span>Making the story</h2><div class="copy"><h3>From a point to a study.</h3>
+<p>Of the 314 studies in a 2025 meta-analysis, we could place 207 on the globe. Those studies reported 3,254 effects. Moving from the map to a chart, each study splits into the individual effects it measured.</p>
+<p>The chart in the full project shows the size of a change. Whether that change helps or harms an organism depends on what the researchers measured.</p>
+<p>We chose the narrative and visual comparisons, using Claude Code to help process data and prototype the views.</p>
+<a class="pdf" href="https://doi.org/10.1111/gcb.70569" target="_blank" rel="noopener">Czarnecka et al. (2025) ↗</a></div></div>
+<details class="refs"><summary>Data &amp; image credits</summary>
+<p>Globe · EOG VIIRS annual nighttime lights, 2025. The gold tint is a display choice. <a href="https://doi.org/10.3390/rs13050922">Elvidge et al. (2021)</a>. Coastline · Natural Earth.</p>
+<p>Interactive figure adapted from ALAN’s Two measured nights. <a href="https://github.com/spitschan/IlluminationSpectraDataset">Illumination Spectra Dataset</a> · Spitschan, Aguirre, Brainard and Sweeney, MIT.</p>
+<p>Site photographs are illustrative. <a href="https://commons.wikimedia.org/wiki/File:Philadelphia_Skyline_(52747785363).jpg">Philadelphia</a> · Andrew Parlette, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:A_night_at_Cherry_Springs.jpg">Cherry Springs</a> · Haleyread23, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Both images cropped and resized.</p>
+</details></section>

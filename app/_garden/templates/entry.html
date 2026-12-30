@@ -1,0 +1,121 @@
+<svg width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-8 9 8-9 8" /></symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17m10-10 2.1-2.1"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <canvas aria-label="Garden Path portfolio walk"></canvas>
+      <div class="shade"></div>
+      <div id="opening" role="status">Opening garden…</div>
+      <nav id="junction" aria-label="Choose a garden path">
+        <button data-side="0">↖ &nbsp;Rose walk</button>
+        <button data-side="1">East steps &nbsp;↗</button>
+      </nav>
+      <div id="pins"></div>
+      <header>
+        <button class="brand" aria-label="Return to entrance">
+          <svg viewBox="0 0 40 40"><path d="M3 36V4h34v32M11 36V12h18v24M19 36V20h2v16" /></svg
+          >Linda Deng
+        </button>
+        <div class="tools">
+          <details>
+            <summary aria-label="Sun Garden settings">
+              <svg><use href="#sun" /></svg><span>Sun Garden</span
+              ><svg viewBox="0 0 18 18"><path d="m4 7 5 5 5-5" /></svg>
+            </summary>
+            <div class="options">
+              <p id="instructions">Scroll to walk · Drag to look</p>
+              <button id="showSources">Image credits</button>
+            </div>
+          </details>
+          <i></i>
+          <a href="/work"
+            ><svg viewBox="0 0 24 24"><path d="M3 6h1m5 0h12M3 12h1m5 0h12M3 18h1m5 0h12" /></svg
+            >List</a
+          >
+          <a href="/resume"
+            >Résumé <svg viewBox="0 0 20 20"><path d="M4 16 16 4H5m11 0v11" /></svg
+          ></a>
+        </div>
+      </header>
+      <section id="caption" aria-live="polite">
+        <div id="kicker">AI Product Manager &amp; Designer</div>
+        <h1>Designing AI <br />people can <br /><i>see into.</i></h1>
+        <p id="subtitle"></p>
+        <div id="links"></div>
+        <a id="enter" href="/work"
+          >View stand <svg><use href="#arrow" /></svg
+        ></a>
+        <div id="steps">
+          <button data-stop="1">Physical AI</button><button data-stop="2">Digital &amp; Data</button
+          ><button data-stop="3">Architecture</button>
+        </div>
+        <button class="back" hidden>Overview</button>
+      </section>
+      <button id="detail" hidden>Inspect brass fitting ↗</button
+      ><button id="back" hidden>← Water court</button>
+      <div id="hint">Scroll to walk · Drag to look</div>
+      <footer>
+        <div class="archive">
+          <button data-stop="0"><b>00</b>Entrance</button>
+        </div>
+        <div class="pager">
+          <button id="prev" aria-label="Step back">
+            <svg><use href="#arrow" /></svg></button
+          ><button id="next" aria-label="Step forward">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <button
+      id="clean"
+      aria-label="Hide controls"
+      title="Hide controls (H)"
+      aria-pressed="false"
+      aria-keyshortcuts="h"
+    >
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg>
+    </button>
+    <dialog id="credits" aria-labelledby="creditTitle">
+      <h2 id="creditTitle">Image credits</h2>
+      <p>
+        The distant shore uses
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Bellagio_panorama_from_Lake_Como_ferry.jpg"
+          target="_blank"
+          rel="noopener"
+          >Bellagio panorama from Lake Como ferry</a
+        >
+        by Daniel Case and
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Como_above_Varenna.jpg"
+          target="_blank"
+          rel="noopener"
+          >Como above Varenna</a
+        >
+        by L. Shyamal, via Wikimedia Commons.
+      </p>
+      <p>
+        The photos were resized, reprojected and colour graded. The Bellagio layer and its
+        adaptations use
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+          >CC BY-SA 3.0</a
+        >. The Varenna photograph uses
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+          >CC BY 4.0</a
+        >.
+      </p>
+      <p>
+        Plant and material assets from
+        <a href="https://polyhaven.com/">Poly Haven</a> and
+        <a href="https://ambientcg.com/">ambientCG</a> use CC0.
+      </p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>

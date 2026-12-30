@@ -1,0 +1,38 @@
+<div class="hero"><div>
+<div class="eyebrow">Generative design　 /　 03</div>
+<h1>Museum<br>Reorganization</h1>
+<p>How much of a museum can you see on a shorter walk?</p>
+<a class="cta" href="#route">Trace a visit <span>↓</span></a>
+</div><small>Columbia GSAPP　 /　 2023</small></div>
+<section class="grid"><div><h2><span>01　 /　 Kanazawa</span>Inside a circle</h2><nav class="index"><a href="#route">A visitor’s path</a><a href="#compare">Six plans</a><a href="#map">A printed guide</a></nav></div>
+<div class="copy"><p class="question">Four entrances give visitors four different ways to discover the same collection.</p>
+<p>Our studio explored alternative layouts for the 21st Century Museum of Contemporary Art, Kanazawa. We wanted curators to see how moving one wall might change both the distance between galleries and the views along the way.</p>
+<p>The curator sets the first dividing line. A genetic algorithm then arranges 19 blocks of galleries, courtyards and services within the circle, working within limits on floor area and proportions.</p>
+<a class="link" href="/portfolio/museum/workflow.webp" target="_blank" rel="noopener">See the design process ↗</a></div></section>
+<section class="grid canvas" id="route"><div>
+<h2><span>02　 /　 Visiting order</span>From door to door</h2>
+<p>Starting at entrance 15, follow one suggested walk to exit 13. Drag the marker below the plan to trace the turns and retrace the short detours.</p>
+<p>Our Python script picked the nearest unvisited gallery door at each step. That local rule gives us comparable walks from each entrance, though a shorter complete tour may exist.</p>
+<p class="note">This example follows the route in the original drawing. The six plans below are separate studies.</p>
+</div>
+<figure>
+<svg viewBox="329 68 625 625" role="img" aria-label="Circular museum plan with a highlighted walk from the east entrance to the north exit">
+<defs><clipPath id="drawing"><circle cx="640" cy="380" r="288"/></clipPath></defs>
+<image clip-path="url(#drawing)" href="/portfolio/museum/visiting-order.webp" width="1320" height="742" preserveAspectRatio="none"/>
+<path id="tour" fill="none" stroke="#ad411e" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M809 283 H757 V382 H707 V446 H676 V496 H721 H676 V525 H610 V489 H528 V527 V489 H610 V446 H557 H610 V382 H595 H614 V260 H685 H614 V200"/>
+<g id="walker"><circle r="19" fill="#c6642f" opacity=".25"/><circle r="9" fill="#ab3810" stroke="white" stroke-width="3"/></g>
+</svg>
+<label id="track">Entry 15<input id="walk" type="range" value="43" aria-label="Progress along the museum walk">Exit 13</label>
+<figcaption><a href="/portfolio/museum/visiting-order.webp" target="_blank" rel="noopener">Original route drawing ↗</a></figcaption>
+</figure></section>
+<section id="compare"><div class="row"><h2><span>03　 /　 Compare layouts</span>What a shorter walk costs</h2>
+<p>Choose a floor plan. H and V describe the first divider’s orientation. The number sets its position.</p></div>
+<div class="chooser" role="group" aria-label="Select a layout"></div>
+<div id="readout" class="metrics" aria-live="polite"><div><small>Four routes · ft</small><b></b></div><div><small>Visibility</small><b></b></div><div><small>Complexity</small><b></b></div></div>
+<div class="grid line" style="padding-top:2em"><div><p class="question" id="delta" aria-live="polite"></p></div>
+<div class="copy"><p>H 0.65 opened up the most space in view, adding about 282 feet across the four routes. A curator planning for long sightlines might prefer that extra distance.</p>
+<p>We cast rays from sample points until they hit a wall. The visible polygon’s area measures openness and its perimeter describes how intricate the view is. The last two numbers are totals from our model.</p>
+<a class="link" href="/portfolio/museum/comparison-table.webp" target="_blank" rel="noopener">Open the full comparison ↗</a></div></div></section>
+<section class="grid canvas" id="map"><div><h2><span>04　 /　 Visitor map</span>A guide to carry</h2><p>For the V 0.5 layout, the divider and route calculations sit in the margin. Gallery numbers and courtyard names take the foreground so visitors can find a work and choose their own way there.</p>
+<dl><div><dt>Studio</dt><dd>Generative Design, Columbia GSAPP<br>Instructor Danil Nagy</dd></div><div><dt>Team</dt><dd>Shuhan Fang, Xiangyi (Linda) Deng, Que Zhang, Zijian Hao and Ze Meng</dd></div></dl></div>
+<figure><a href="/portfolio/museum/map-design.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/portfolio/museum/map-design.webp" alt="Visitor guide with numbered galleries, courtyard key and museum services"></a><figcaption>Open visitor guide ↗</figcaption></figure></section>

@@ -1,0 +1,34 @@
+<div class="hero"><div>
+<div class="eyebrow">Physical AI products　 /　 02</div>
+<h1>Crease</h1>
+<p>A second look at <br>an unfinished idea.</p>
+<nav class="foldRail" aria-label="On the stand"><button type="button" id="flatten">Flat</button><input type="range" min="0" max="1000" value="1000" id="heroFold" aria-label="Fold the paper on the stand"><button type="button" id="raise">Folded</button></nav>
+<a class="cta" href="#paper">Explore the folds <span>↓</span></a>
+</div><aside id="turnSheet" aria-label="Drag horizontally to fold the sheet"></aside><small>MIT · MAS.834　 /　 Fall 2026</small></div>
+<section class="grid">
+<div><h2><span>01</span>The question</h2><nav class="index"><a href="#paper">Two triangular prisms</a><a href="#contact">Inside the sheet</a><a href="#pilot">The pilot</a></nav></div>
+<div class="copy"><h3 class="question">What if you could rearrange a thought without rewriting a single word?</h3>
+<p>Write fragments of a project on a sheet of paper. Fold it away for a few days. When you come back, fold it differently. Two notes that used to sit far apart might now touch.</p>
+<p>We designed Crease so the person holding the paper decides what the AI gets to read. It can ask about the fragments brought together by a fold. Everything else stays on the page.</p>
+<dl><div><dt>Studio</dt><dd>Tangible Interfaces · Hiroshi Ishii</dd></div><div><dt>Team</dt><dd>Eleanor Li, Rebecca Rolland, Linda Deng, Minyoung Hwang and Haoran Li</dd></div><div><dt>Medium</dt><dd>Paper, copper foil, Arduino Uno and projection</dd></div></dl></div></section>
+<section class="dark" id="paper">
+<div class="row"><h2><span>02</span>Two triangular prisms</h2><p>Drag across the sheet to fold or unfold it. Choose a projection to see where a question lands.</p></div>
+<figure>
+<div class="bench"><canvas id="model" aria-label="A sheet of notes folding into two perpendicular prisms. Use the slider below to control the folds."></canvas>
+<aside><small id="phase"></small><h3 id="phrase"></h3><p id="response" aria-live="polite"></p>
+<div class="actions"><button data-light="0">Projection 1</button><button data-light="1">Projection 2</button></div></aside></div>
+<div class="track"><button id="playFold">Play</button><small>Flat</small><input type="range" min="0" max="1000" value="0" aria-label="Fold progress"><small>Folded</small></div>
+<figcaption>Interactive reconstruction of the studio demo. The notes and projected questions are scripted examples.</figcaption>
+</figure></section>
+<section class="grid" id="contact"><div><h2><span>03</span>Inside the sheet</h2>
+<svg viewBox="0 0 366 186" role="img" aria-label="Copper contact frames on the front and separate traces on the back">
+<defs><pattern id="foil" width="48" height="48" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="40" height="40" fill="none" stroke="#ad572d" stroke-width="3"/><circle cx="10" cy="5" r="2.5" fill="#63351e"/></pattern>
+<g id="traces" stroke="#ad572d" stroke-width="2" fill="none"><path d="M10 5V144M22 53V144M34 101V144"/><g fill="#693d25"><circle cx="10" cy="5" r="2"/><circle cx="22" cy="53" r="2"/><circle cx="34" cy="101" r="2"/></g></g></defs>
+<path d="M0 0H144V144H0ZM214 0H358V144H214Z" fill="#fff6e5"/><rect width="144" height="144" fill="url(#foil)"/>
+<g transform="translate(214)"><use href="#traces"/><use href="#traces" x="48"/><use href="#traces" x="96"/></g>
+<g font-family="DM" font-size="12" fill="#783d21"><text y="170">Front · Contacts</text><text x="214" y="170">Back · Traces</text></g></svg></div>
+<div class="copy"><h3 class="question">How does the paper know which notes met?</h3><p>Each panel has its own copper border. A narrow gap keeps neighboring borders apart. Fold two faces together and their borders touch, closing a circuit.</p><p>Traces pass through small holes to the back and run to one edge. An Arduino Uno reports the pair of panel IDs over USB. The software uses their positions to infer the crease.</p><p>In the prototype, Claude receives just the paired fragments. A short reflection can appear on a phone or be projected back onto the paper.</p></div></section>
+<section class="grid" id="pilot"><div><h2><span>04</span>Before the AI</h2></div><div class="copy"><h3 class="question">Did refolding change where people took their ideas?</h3>
+<p>Three team members brought unfinished projects to an internal pilot. After two or three days, each person reopened their sheet and wrote three ideas. They refolded it and wrote three more before seeing any AI response.</p>
+<p>We measured how far each set of ideas moved in meaning from the original question. One person explored further afield. Two moved closer to their starting questions.</p>
+<p>That difference gave us a question for a larger study. Could the same gesture help someone explore early on and narrow their focus later? The pilot did not establish a gain in creativity or test the effect of AI.</p></div></section>

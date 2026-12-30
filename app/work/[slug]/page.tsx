@@ -1,35 +1,92 @@
-import type {Metadata} from "next";
-import {headers} from "next/headers";
-import {notFound} from "next/navigation";
-import {projects, type ProjectSlug} from "../data";
-import BiocharProject from "./BiocharProject";
-import ProxyLandscapeProject from "./ProxyLandscapeProject";
-import MuseumReorganizationProject from "./MuseumReorganizationProject";
-import MyceliumFacadeProject from "./MyceliumFacadeProject";
-import ConflictLightDarkProject from "./ConflictLightDarkProject";
-import LensOnMoveProject from "./LensOnMoveProject";
-import FutureTruckStopProject from "./FutureTruckStopProject";
-import HopeInGapProject from "./HopeInGapProject";
-import MaasProfitAnalyzerProject from "./MaasProfitAnalyzerProject";
-import SecondWorldProject from "./SecondWorldProject";
-import AlanProject from "./AlanProject";
-import {ProjectHeader, ProjectNumber} from "../ProjectChrome";
-import {projectPosition} from "../catalog";
+import { notFound, redirect } from 'next/navigation'
+import type { Metadata } from 'next'
+import { bySlug, route, type Key } from '../../../garden/catalog'
+import { Footer, Masthead, Styles } from '../../_garden/Reader'
+import Runtime from '../../_garden/Runtime'
+import Haven from '../../_garden/cases/haven.html?raw'
+import Crease from '../../_garden/cases/crease.html?raw'
+import ALAN from '../../_garden/cases/alan.html?raw'
+import MAS from '../../_garden/cases/mas.html?raw'
+import Museum from '../../_garden/cases/museum.html?raw'
+import Analytics from '../../_garden/cases/analytics.html?raw'
+import Mycelium from '../../_garden/cases/mycelium.html?raw'
+import Biochar from '../../_garden/cases/biochar.html?raw'
+import Proxy from '../../_garden/cases/proxy.html?raw'
+import Lens from '../../_garden/cases/lens.html?raw'
+import Conflict from '../../_garden/cases/conflict.html?raw'
+import Intertwined from '../../_garden/cases/intertwined.html?raw'
+import Hope from '../../_garden/cases/hope.html?raw'
 
-async function getProject(params:Promise<{slug:string}>){const {slug}=await params;return projects[slug as ProjectSlug]}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
-  const project=await getProject(params); if(!project)return{}; const h=await headers(); const host=h.get("x-forwarded-host")??h.get("host")??"localhost"; const protocol=h.get("x-forwarded-proto")??"https"; const image=`${protocol}://${host}${project.image}`;
-  return{title:`${project.title} — Linda Deng`,description:project.lead,openGraph:{title:`${project.title} — Linda Deng`,description:project.lead,images:[image]},twitter:{card:"summary_large_image",title:`${project.title} — Linda Deng`,description:project.lead,images:[image]}};
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ exhibit?: string }> }
+const content: Record<Key, string> = {
+  Haven,
+  Crease,
+  ALAN,
+  MAS,
+  Museum,
+  Analytics,
+  Mycelium,
+  Biochar,
+  Proxy,
+  Lens,
+  Conflict,
+  Intertwined,
+  Hope,
 }
-export default async function ProjectPage({params}:{params:Promise<{slug:string}>}){const {slug:rawSlug}=await params;const slug=rawSlug as ProjectSlug;const project=projects[slug];if(!project)notFound();if(slug==="alan")return <AlanProject/>;if(slug==="biochar-metabolism")return <BiocharProject/>;if(slug==="proxy-landscape")return <ProxyLandscapeProject/>;if(slug==="museum-reorganization")return <MuseumReorganizationProject/>;if(slug==="mycelium-living-facade")return <MyceliumFacadeProject/>;if(slug==="conflict-light-dark")return <ConflictLightDarkProject/>;if(slug==="lens-on-the-move")return <LensOnMoveProject/>;if(slug==="future-truck-stop")return <FutureTruckStopProject/>;if(slug==="hope-in-gap")return <HopeInGapProject/>;if(slug==="maas-profit-analyzer")return <MaasProfitAnalyzerProject/>;if(slug==="second-world")return <SecondWorldProject/>;return <main className="project-page">
-  <ProjectHeader slug={slug} className="project-header"/>
-  <section className="project-title"><div><ProjectNumber slug={slug}/><p>{project.tags}</p></div><h1>{project.title}</h1><p>{project.lead}</p></section>
-  <figure className="project-main-image"><img src={project.image} alt={`${project.title} research and design spread`}/><figcaption>Prototype image extracted from portfolio PDF · final image sequence pending</figcaption></figure>
-  <section className="research-question"><span>RESEARCH QUESTION</span><h2>{project.question}</h2></section>
-  <section className="project-overview"><span>CONTEXT + METHOD</span><p>{project.overview}</p></section>
-  <section className="process"><div className="process-head"><span>SYSTEM LOGIC</span><p>Read the transformation from input to spatial effect.</p></div><ol>{project.stages.map(stage=><li key={stage[0]}><span>{stage[0]}</span><h3>{stage[1]}</h3><p>{stage[2]}</p></li>)}</ol></section>
-  <figure className="project-second-image"><img src={project.secondImage} alt={`${project.title} system outcomes`}/><figcaption>Portfolio study · temporary prototype asset</figcaption></figure>
-  <section className="finding"><span>SPATIAL PROPOSITION</span><p>{project.finding}</p></section>
-  <section className="next-project"><a href={projectPosition(slug).categoryHref}>Back to {projectPosition(slug).categoryLabel} ↗</a><p>Full drawings, research text and high-resolution images will be added after the visual direction is confirmed.</p></section>
-  <footer><span>LINDA DENG</span><span>{project.title}</span><span>{project.year}</span></footer>
-  </main>}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = bySlug((await params).slug)
+  if (!project) return {}
+  const [key, , name, year, description] = project
+  const title = name + ' — Linda Deng'
+  const canonical = route(key)
+  return {
+    title,
+    description: description + ' · ' + year,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      images: [key === 'Analytics' ? '/og.png' : '/garden/media/portraits/' + key + '.webp'],
+    },
+  }
+}
+export default async function CaseStudy({ params, searchParams }: Props) {
+  const { slug } = await params
+  if (slug === 'second-world') redirect('/work')
+  const project = bySlug(slug)
+  if (!project) notFound()
+  const [key, , , , , theme] = project
+  const embedded = (await searchParams).exhibit === '1'
+  const classes = key === 'Intertwined' ? 'truck-stop' : theme === 'archive' ? key.toLowerCase() : key
+  const names = ['detail', ...(theme === 'haven' ? [] : [theme]), 'reading']
+  return (
+    <>
+      <Styles names={names} />
+      <div
+        id="case"
+        data-project={key}
+        data-style={theme}
+        data-embedded={embedded ? 'true' : 'false'}
+        className={classes}
+      >
+        {!embedded && key !== 'Analytics' && (
+          <picture id="portrait">
+            <source
+              media="(max-aspect-ratio:11/10),(max-width:639px)"
+              srcSet={'/garden/media/portraits/' + key + '-phone.webp'}
+            />
+
+            <img fetchPriority="high" src={'/garden/media/portraits/' + key + '.webp'} alt="" />
+          </picture>
+        )}
+        <Masthead />
+        {/* Only curated local HTML fragments. Scripts and user input never enter these templates. */}
+        <main dangerouslySetInnerHTML={{ __html: content[key] }} />
+        <Footer item={project} />
+      </div>
+      <Runtime entry="reader" />
+    </>
+  )
+}

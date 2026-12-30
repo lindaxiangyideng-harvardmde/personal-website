@@ -1,0 +1,353 @@
+.night-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #030508;
+}
+.night-pair figure {
+  position: relative;
+}
+.night-pair img {
+  aspect-ratio: 1.78;
+  object-fit: cover;
+}
+.night-pair figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3em 3vw 1.5em;
+  background: linear-gradient(transparent, #030508);
+  color: #ffedce;
+}
+#compare {
+  background: #030508;
+  color: #fbf4e7;
+  padding-top: 4vw;
+}
+#compare h2 span {
+  color: #ecbb7a;
+}
+#compare iframe,
+#cloud {
+  display: block;
+  border: none;
+  width: 100%;
+  height: clamp(360px, 39vw, 68vh);
+  margin: 2em 0;
+  background: #030508;
+}
+#compare p {
+  font-size: 0.94em;
+  color: #eee8db;
+}
+#compare .note {
+  padding-top: 1.4em;
+  border-top: 1px solid #ecc58c55;
+  max-width: 74ch;
+}
+#compare a,
+.refs a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.note em {
+  color: #f9c37f;
+  font: italic 550 1.5em CG;
+}
+#replies {
+  border-top: var(--line);
+}
+.reply {
+  display: grid;
+  grid-template-columns: 9em 1fr 4em;
+  align-items: center;
+  gap: 1em;
+  font-size: clamp(14px, 1.2vw, 20px);
+  margin-top: 1em;
+}
+.reply i {
+  background: #e8dece;
+  height: 7px;
+  border-radius: 3px;
+}
+.reply i:before {
+  content: '';
+  display: block;
+  width: var(--amount);
+  height: 100%;
+  background: var(--bar);
+  border-radius: 3px;
+}
+.reply b {
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.reply:first-of-type {
+  margin-top: 2em;
+}
+.refs {
+  margin-top: 3em;
+  border-top: var(--line);
+  padding-top: 1.5em;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.refs p {
+  max-width: 80ch;
+  margin: 1em 0;
+}
+@media (max-width: 760px) {
+  .night-pair img {
+    aspect-ratio: 0.95;
+  }
+  .night-pair figcaption {
+    font-size: 10px;
+    padding: 3em 8px 1em;
+  }
+  #compare {
+    padding-top: 36px;
+  }
+  #compare iframe,
+  #cloud {
+    margin: 1.3em calc(-1 * var(--pad));
+    width: 100vw;
+    height: 78vw;
+    min-height: 265px;
+  }
+  .reply {
+    grid-template-columns: 8em 1fr 3.5em;
+    gap: 0.6em;
+  }
+}
+.lab {
+  background: #060c12;
+  color: #fcf3e2;
+}
+.lab h2 span {
+  color: #e3b074;
+}
+.lab p {
+  max-width: 65ch;
+  margin-top: 1em;
+}
+.lab .key {
+  color: #b7bcbf;
+  font-size: 14px;
+  margin-top: 2em;
+}
+.orb {
+  position: relative;
+  height: clamp(300px, 47vw, 65vh);
+  --cut: 50%;
+  background: radial-gradient(ellipse closest-side, #16273c, transparent);
+}
+.orb canvas,
+#results canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  display: block;
+}
+.orb input {
+  position: absolute;
+  width: 100%;
+  margin: 0;
+  top: calc(50% - 21px);
+  left: 0;
+  appearance: none;
+  background: transparent;
+  height: 42px;
+  cursor: ew-resize;
+}
+.orb input::-webkit-slider-thumb {
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  border: 13px solid #ffe5b5;
+  border-radius: 50%;
+  background: #aa672d;
+}
+.cut {
+  position: absolute;
+  inset: 4% auto 4% var(--cut);
+  width: 1px;
+  background: #ffe5b5b0;
+  pointer-events: none;
+}
+.years,
+.choices,
+#modes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+.lab button,
+.lab select {
+  border: 1px solid #ffffff45;
+  color: inherit;
+  border-radius: 3em;
+  padding: 0.5em 1em;
+  font: 500 14px DM;
+  background: #101a23;
+}
+.lab button:hover,
+.lab button[aria-pressed='true'] {
+  color: #17211d;
+  background: #ffe6bd;
+}
+.choices,
+#modes {
+  margin: 2em 0;
+}
+#curve svg {
+  width: 100%;
+  display: block;
+}
+#results {
+  display: grid;
+  grid-template-columns: 1fr 33%;
+  align-items: center;
+  gap: 4%;
+  margin: 2em 0;
+}
+#results canvas {
+  height: clamp(355px, 36vw, 640px);
+  cursor: crosshair;
+  min-width: 0;
+}
+#counts button {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 0.7em;
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #ffffff25;
+  padding: 0.68em 0.2em;
+  font-size: 13px;
+}
+#counts button:before {
+  content: '';
+  background: var(--c);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+#counts b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#counts button:hover,
+#counts button[aria-pressed='true'] {
+  color: #ffe3b6;
+  background: #ffffff15;
+}
+#record,
+#peaks {
+  color: #ffe3b6;
+  min-height: 3em;
+}
+@media (max-width: 760px) {
+  #results {
+    display: block;
+  }
+  #results canvas {
+    margin-bottom: 15px;
+  }
+  .lab button,
+  .lab select {
+    font-size: 12px;
+  }
+  .orb {
+    height: 85vw;
+  }
+  #curve {
+    margin: 0 -12px;
+  }
+}
+
+body {
+  --ink: #172339;
+  --rust: #36587d;
+  --line: 1px solid #2545683d;
+}
+.hero p,
+.hero .eyebrow {
+  color: #254462;
+}
+.hero .cta {
+  border-color: #38526c;
+}
+#overview,
+#method,
+footer {
+  background: #f1f3f6;
+}
+#earth {
+  background: radial-gradient(ellipse at 50% 45%, #142f52, #08162a 52%, #030508 94%);
+}
+#eyes {
+  background: linear-gradient(#030508, #0d1d34);
+}
+#replies {
+  background: #101f35;
+  color: #f3f5fc;
+  --rust: #ffcf84;
+  --line: 1px solid #91b4dc45;
+}
+#replies figcaption {
+  color: #c9d8ed;
+}
+.reply i {
+  background: #2d4361;
+}
+#impacts {
+  background: linear-gradient(#0c192c, #050b15);
+}
+.lab,
+#compare {
+  color: #f4f6ff;
+}
+.lab h2 span,
+#compare h2 span {
+  color: #a8ceff;
+}
+.lab button,
+.lab select {
+  background: #0f213a;
+  border-color: #9ec8ff66;
+  color: #e4edf9;
+}
+.lab button:hover,
+.lab button[aria-pressed='true'] {
+  background: #c3dfff;
+  color: #0b1a32;
+}
+.lab .key {
+  color: #bbcbe1;
+}
+#peaks,
+#record {
+  color: #ffcf86;
+}
+#counts button {
+  background: transparent;
+  color: #e3ecf9;
+}
+#counts button:hover,
+#counts button[aria-pressed='true'] {
+  background: #a2c9ff19;
+  color: #ffdc9c;
+}
+#method {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #9a90df, #6daee8, #86d7ce, #ffc077, #df846b) 1;
+}

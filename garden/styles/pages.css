@@ -1,0 +1,111 @@
+.billing {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6%;
+  padding-block: 6svh;
+  align-items: center;
+  min-height: calc(100svh - 64px - env(safe-area-inset-top));
+  background: radial-gradient(ellipse at 80% 10%, #fffaf0, transparent), #eee3d0;
+}
+.billing h1 {
+  font-size: clamp(44px, 5.8vw, 106px);
+  margin: 0.38em 0;
+}
+.billing i {
+  color: #845024;
+}
+.billing p {
+  max-width: 32ch;
+  font-size: 1.1em;
+}
+.book {
+  padding: 8%;
+  background: #fcf9f1;
+  box-shadow: 0 22px 42px #4e341425;
+  border-left: 5px solid #916547;
+  transform: rotate(2deg);
+}
+.bookTitle,
+.margin,
+.ledger [role='group'] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bookTitle {
+  border-bottom: var(--line);
+  padding-bottom: 1.5em;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 3em;
+}
+#example {
+  background: #173f37;
+  color: #fff9ef;
+  --rust: #efc593;
+  --line: 1px solid #dccbb764;
+}
+#example p {
+  margin-top: 1.5em;
+  max-width: 35ch;
+}
+.ledger button {
+  padding: 0.7em 0;
+  flex: 1;
+  border-bottom: var(--line);
+}
+.ledger button[aria-pressed='true'] {
+  border-bottom: 2px solid;
+  color: var(--rust);
+}
+.ledger dl div {
+  display: flex;
+  justify-content: space-between;
+}
+.ledger dd {
+  font-variant-numeric: tabular-nums;
+}
+.margin {
+  border-top: var(--line);
+  padding-top: 1.2em;
+}
+.margin strong {
+  font: 550 clamp(36px, 4vw, 76px) CG;
+  letter-spacing: -0.04em;
+}
+#why {
+  min-height: 5em;
+}
+.contact {
+  max-width: 920px;
+  margin: auto;
+  padding: 12svh var(--pad);
+}
+.contact h1 {
+  font-size: clamp(68px, 9vw, 153px);
+}
+.contact .question {
+  margin-block: 1em;
+  max-width: 27ch;
+}
+.contact .cta {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.contact a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .billing {
+    grid-template-columns: 1fr;
+    gap: 3em;
+  }
+  .book {
+    transform: none;
+  }
+  .billing h1 {
+    font-size: 10vw;
+  }
+}

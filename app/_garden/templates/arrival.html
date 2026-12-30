@@ -1,0 +1,18 @@
+<!-- Keep these two existing first-pass requests after the high-priority
+     still. An SSR head hint for viewer.js would drop its low priority. -->
+<link rel="modulepreload" href="/garden/runtime/viewer.js__VERSION__" fetchpriority="low" />
+<link rel="preload" href="/garden/runtime/data/perch.glb.z" as="fetch" crossorigin="anonymous" fetchpriority="low" />
+<div id="arrival" aria-hidden="true" data-study="__STUDY__">
+  <div class="plate">
+    <div class="pane">
+      <div class="frost"><canvas width="1" height="1"></canvas></div>
+      <div class="breath"></div>
+      <div class="beads"></div>
+      <canvas class="condensation" width="1" height="1"></canvas>
+      <div class="rim"></div>
+      <div class="run"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <canvas class="exposure" width="1" height="1"></canvas>
+  <div class="proof"><canvas class="wash"></canvas><canvas class="ink"></canvas></div>
+</div>

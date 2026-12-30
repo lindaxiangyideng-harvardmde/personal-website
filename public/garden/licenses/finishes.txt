@@ -1,0 +1,30 @@
+West bay surface and light references
+These original materials and the Bell Park Pier panorama are CC0 1.0. 1K source maps were resized and JPEG encoded for the offline study. The suffixes -n and -r denote tangent-space OpenGL normals and roughness.
+
+stone — ambientCG, Travertine009, procedural PBR, 1.2 m tile
+https://ambientcg.com/a/Travertine009
+https://docs.ambientcg.com/license/
+
+Poly Haven | https://polyhaven.com/license
+marble — Rob Tuytel, Marble 01 (individual tile regions mapped onto the paving)
+https://polyhaven.com/a/marble_01
+bole — Rob Tuytel, Bark Brown 01
+https://polyhaven.com/a/bark_brown_01
+vista — Greg Zaal, Bell Park Pier (tonemapped panorama)
+https://polyhaven.com/a/bell_park_pier
+
+WebGL lake layers for Garden Path IV
+The CC0 notice above applies to the earlier stone, bark and Pier files only.
+Bellagio panorama from Lake Como ferry — Daniel Case, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Bellagio_panorama_from_Lake_Como_ferry.jpg
+Original and adapted image layer under CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+bellagio.jpg is the original. The viewer uses a WebP reduction, a cylindrical reprojection, simulated haze and a daylight colour grade. No endorsement is implied.
+Como above Varenna — L. Shyamal, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Como_above_Varenna.jpg
+https://creativecommons.org/licenses/by/4.0/
+varenna.jpg is the original under CC BY 4.0. WebP reduction, crop, haze and colour grade for side views.
+
+The two initial loading stills are screenshots of this WebGL scene. The visual adaptation of the Bellagio panorama remains under its CC BY-SA 3.0 licence, including in the stills. The attribution and licence links can also be opened from the Sun Garden menu.
+
+oak.jpg, oak-n.jpg, oak-r.jpg — original procedural quarter-sawn oak from ../oak-map.mjs, no third-party inputs. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,169 @@
+#paper {
+  background: radial-gradient(ellipse at 60% 45%, #604a40, #241d20 75%);
+  padding-block: clamp(32px, 5vh, 84px);
+}
+#paper h2 {
+  font-size: clamp(38px, 4vw, 78px);
+}
+#paper .row {
+  align-items: center;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 68% 32%;
+  align-items: center;
+}
+#model {
+  display: block;
+  width: 100%;
+  height: clamp(390px, 57vh, 790px);
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+#model:active {
+  cursor: grabbing;
+}
+.bench aside {
+  padding-left: 2vw;
+  max-width: 34ch;
+}
+.bench h3 {
+  font-size: clamp(31px, 3.2vw, 60px);
+  margin: 0.4em 0;
+}
+#response {
+  color: #f3dece;
+  min-height: 5em;
+}
+#paper button {
+  padding: 0.6em 1em;
+  border: 1px solid #d9c29466;
+  border-radius: 2em;
+  font-size: 14px;
+}
+#paper button:hover,
+#paper button[aria-pressed='true'] {
+  background: #fae6c4;
+  color: #45291c;
+}
+#paper .actions {
+  display: flex;
+  gap: 0.5em;
+  margin-top: 1em;
+  flex-wrap: wrap;
+}
+.track {
+  display: flex;
+  gap: 1.3em;
+  align-items: center;
+}
+.track input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  accent-color: #ffd79d;
+  cursor: ew-resize;
+}
+#paper .track button {
+  min-width: 6em;
+}
+#paper figcaption {
+  margin-top: 1.4em;
+  color: #d8c5ba;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+}
+#contact {
+  background: #eee1cd;
+}
+#contact svg {
+  width: 100%;
+  display: block;
+  margin-top: 2em;
+}
+#pilot {
+  border-top: var(--line);
+}
+@media (max-width: 760px) {
+  .bench,
+  #paper .row {
+    display: block;
+  }
+  #paper .row p {
+    margin-top: 0.8em;
+    font-size: 14px;
+  }
+  #model {
+    height: min(76vw, 42vh);
+    width: 100%;
+  }
+  .bench aside {
+    padding: 0;
+    max-width: none;
+  }
+  .bench h3 {
+    font-size: 28px;
+    margin: 0.16em 0;
+  }
+  #response {
+    font-size: 14px;
+    min-height: 3.2em;
+  }
+  .track {
+    margin-top: 1em;
+    gap: 0.5em;
+  }
+  #paper button {
+    font-size: 13px;
+  }
+  #paper figcaption {
+    font-size: 12px;
+  }
+}
+
+.hero .foldRail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 2em auto 0;
+  width: 87%;
+  font: 500 13px DM;
+  color: #673c25;
+}
+.foldRail input {
+  width: 48%;
+  accent-color: #a3441d;
+  cursor: ew-resize;
+  min-height: 36px;
+}
+.foldRail button {
+  font: inherit;
+  padding: 8px 0;
+}
+.hero .cta {
+  margin-top: 1em;
+}
+#turnSheet {
+  position: absolute;
+  inset: 0 0 0 33%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  #turnSheet {
+    inset: 0 0 43%;
+  }
+  .hero .foldRail {
+    margin-top: 0.4em;
+    max-width: 330px;
+  }
+  .hero > div {
+    padding-bottom: 3svh;
+  }
+  .hero .cta {
+    margin-top: 0.2em;
+  }
+}

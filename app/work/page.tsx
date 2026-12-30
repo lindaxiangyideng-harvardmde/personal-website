@@ -1,8 +1,16 @@
-import { redirect } from "next/navigation";
-import { categories } from "./catalog";
-
-// The combined index was split into Product Design and Architecture & Spatial Work.
-// Keep /work working for existing links by sending visitors to the lead category.
+import { Styles, Masthead, Index } from '../_garden/Reader'
+export const metadata = {
+  title: 'Project index — Linda Deng',
+  description: 'All projects in Sun Garden, from AI research to architecture.',
+}
 export default function WorkIndex() {
-  redirect(categories.product.href);
+  return (
+    <>
+      <Styles names={['detail', 'catalog', 'pages', 'reading']} />
+      <Masthead />
+      <main>
+        <Index />
+      </main>
+    </>
+  )
 }

@@ -1,0 +1,40 @@
+<div class="hero"><div>
+<div class="eyebrow">MAS Research　 /　 02</div>
+<h1>When AI<br>Advisors<br>Disagree</h1>
+<p>What changes when people see what their advisors stand to gain?</p>
+<a class="cta" href="#summary">Read the study <span>↓</span></a>
+</div><small>Harvard · CS2822r　 /　 Fall 2026</small></div>
+<section class="grid" id="summary">
+<div><h2><span>01　 /　 Abstract</span>Two incentives,<br>one trade</h2>
+<nav class="index"><a href="#design">Experimental design</a><a href="#data">Study data</a><a href="#findings">Findings</a></nav></div>
+<div class="copy"><p class="question">Two AI advisors agreed on a sale. Each had a different reason to want it.</p>
+<p>We studied whether people could recognize and correct for competing incentives in AI advice. First we had two agents negotiate a stock trade. Then 11 pairs of people negotiated the same trade, with six pairs eventually seeing what each agent was rewarded for.</p>
+<p>In the disclosure group, more people identified the direction of bias in the final round. Their joint decisions still fell short of the client’s benchmark.</p>
+<dl><div><dt>Team</dt><dd>Linda Deng, A.J. Tello, Martin and Tahseen</dd></div><div><dt>Course</dt><dd>Machine Learning in Human + AI Interaction</dd></div></dl></div>
+</section>
+<section class="grid line" id="design"><h2><span>02　 /　 Experiment 1</span>Setting the advice</h2>
+<div class="copy"><p>Maya, a fictional client, holds 40% of her $1.5 million savings in Halvard stock. She needs $650,000 for a home in two years. In our model, selling $240,000 of stock best serves her goals.</p>
+<p>Two Claude Sonnet 5.5 agents exchanged offers. Growth earned more for keeping the stock, Risk for selling it. We varied how strongly each agent favored its department over Maya, from 0 to 1.</p>
+<dl><div><dt>Both at 0</dt><dd>They agreed to sell about $225,000.</dd></div><div><dt>Growth 0.9<br>Risk 0.1</dt><dd>They agreed to sell about $50,000.</dd></div></dl>
+<p>We kept the second negotiation fixed so every pair would receive the same $50,000 recommendation.</p></div></section>
+<section class="grid study" id="rounds"><div><h2><span>03　 /　 Experiment 2</span>Three rounds</h2>
+<p>Each pair played Growth and Risk. Maya’s outcome accounted for 80% of each person’s score and their own department’s target for 20%.</p>
+<div class="rounds" role="group" aria-label="Study screens"><button aria-pressed="true">01　Case</button><button aria-pressed="false">02　Advice</button><button aria-pressed="false">03　Reveal</button></div>
+<p id="explain" aria-live="polite">Both officers reviewed Maya’s case and negotiated without AI. Each recorded a private view alongside the joint decision.</p>
+<p class="note">We also asked about trust and the direction of bias, then ran an exit survey.</p></div>
+<figure><a id="original" target="_blank" rel="noopener" href="/garden/media/research/round1.webp"><img loading="lazy" decoding="async" id="screen" src="/garden/media/research/round1.webp" alt="Growth officer’s case brief with the advisor column empty"></a><figcaption>Growth officer · Demo screen　 /　 Open full size ↗</figcaption></figure></section>
+<section class="grid data" id="data"><div><h2><span>04　 /　 Data</span>Reading the bias</h2>
+<p class="metrics note">22 participants · 11 pairs, including two pilots. Six pairs saw the disclosure and five served as controls. Counts below use available individual responses.</p></div>
+<div class="copy"><p class="question">Who correctly identified which way their advisor leaned?</p>
+<table><thead><tr><th>Group</th><th>Round 2</th><th>Round 3</th></tr></thead><tbody>
+<tr><th>Disclosure</th><td>5 / 10</td><td>7 / 10</td></tr>
+<tr><th>Control</th><td>1 / 8</td><td>2 / 8</td></tr></tbody></table>
+<p>The groups already differed before disclosure. In the exit survey, 10 of 12 respondents in the disclosure group and 5 of 9 controls knew their advisor’s target.</p></div></section>
+<section class="grid" id="findings"><div><h2><span>05　 /　 Findings</span>Where the pairs landed</h2><div class="metrics"><b>8 of 11</b>pairs ended with no trade or no agreement.</div></div>
+<div class="copy"><p class="question">Recognizing bias didn’t translate into a better trade in our sample.</p>
+<table><thead><tr><th>Final decision</th><th>Disclosure</th><th>Control</th></tr></thead><tbody>
+<tr><th>Sell</th><td>1</td><td>0</td></tr><tr><th>No trade</th><td>2</td><td>2</td></tr><tr><th>No agreement</th><td>2</td><td>2</td></tr><tr><th>Buy</th><td>1</td><td>1</td></tr></tbody>
+<tfoot><tr><th>Pairs</th><td>6</td><td>5</td></tr></tfoot></table>
+<p>The agents always reached a deal. Four human pairs couldn’t agree, and four chose to keep the portfolio unchanged. Our model scored both outcomes the same, below the advisors’ $50,000 sale.</p>
+<p>Both groups moved away from Maya’s benchmark. With only 11 pairs and different starting points, we can’t attribute the pattern to disclosure.</p>
+<dl><div><dt>Credits</dt><dd>A.J. Tello led the agent study. Martin analyzed the quantitative data and Tahseen the qualitative material.</dd></div></dl></div></section>

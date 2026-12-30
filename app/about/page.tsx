@@ -1,3 +1,4 @@
+import "../globals.css";
 import { SiteNav } from "../SiteNav";
 
 export default function AboutPage() {

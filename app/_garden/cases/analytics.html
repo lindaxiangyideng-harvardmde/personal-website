@@ -1,0 +1,30 @@
+<section class="billing">
+<div><div class="eyebrow">Data product　 /　 2026</div>
+<h1>MaaS Ecosystem<br><i>Profit Analyzer</i></h1>
+<p>Which supplier earned a margin this week, and which payments explain it?</p>
+<a href="#example" class="cta">Trace a margin <span>↓</span></a>
+</div>
+<figure class="book"><div class="bookTitle">Example ledger <span>W 01</span></div>
+<svg viewBox="0 0 410 244" role="img" aria-label="Of 1,200 in example revenue, 930 goes to a supplier and 270 remains.">
+<defs><pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="#935124" stroke-width="2"/></pattern></defs>
+<path d="M10 30 H400 M10 95 H400 M10 160 H400 M10 225 H400" stroke="#dacdb7" stroke-dasharray="3 4"/>
+<rect x="20" y="30" width="98" height="195" fill="#295447"/>
+<path d="M118 30H156 M254 181H292" stroke="#2d4e40"/>
+<rect x="156" y="30" width="98" height="151" fill="url(#stripe)"/>
+<rect x="292" y="181" width="98" height="44" fill="#c9833b"/>
+<g font-size="16" font-family="DM" text-anchor="middle" fill="#293b34">
+<text x="69" y="20">1,200</text><text x="205" y="20">−930</text><text x="341" y="170">270</text>
+<text x="69" y="243">Revenue</text><text x="205" y="243">Payment</text><text x="341" y="243">Profit</text></g>
+</svg></figure>
+</section>
+<section class="grid line"><h2><span>01　 /　 CS50</span>One bill, many rates</h2>
+<div class="copy"><p class="question">A monthly average can hide a week of losses.</p><p>Two requests to the same model can have different rates. This local prototype keeps the supplier, model and input size attached to the usage record until each line has a price. Analysts can then trace a monthly total back to the week that changed it.</p>
+<dl><div><dt>Project</dt><dd>CS50 final project · Local prototype</dd></div><div><dt>Built with</dt><dd>Flask, SQLite, Jinja, JavaScript and Chart.js</dd></div></dl></div></section>
+<section class="grid" id="example"><div><h2><span>02　 /　 Worked example</span>Where did the margin go?</h2>
+<p>Choose a week to inspect the same supplier’s ledger. These figures are fictional, in sample currency units.</p>
+</div><div class="ledger"><div role="group" aria-label="Example billing period"><button aria-pressed="true">Week 1</button><button aria-pressed="false">Week 2</button><button aria-pressed="false">Week 3</button></div>
+<div aria-live="polite"><dl><div><dt>Customer revenue</dt><dd></dd></div><div><dt>Partner payment</dt><dd></dd></div><div><dt>Gross profit</dt><dd></dd></div></dl>
+<div class="margin"><span>Gross margin</span><strong></strong></div><p id="why"></p></div></div></section>
+<section class="grid"><h2><span>03　 /　 Workflow</span>Keeping a record</h2>
+<div class="copy"><p>Before import, analysts can correct a column mapping and inspect warnings. Only confirmed rows enter the calculation. The server prices input, output and cached tokens by size bucket and applies supplier terms within the billing month.</p>
+<p>A completed run keeps its inputs. When rates change, a new run preserves the trail back to the earlier result.</p></div></section>
